@@ -22,14 +22,19 @@ See [UPSTREAM.md](UPSTREAM.md) for provenance.
 
 - **[Run-length encoding](tinyprograms/RunLengthEncoding/)**: Go and Python
   implementations with shared fixtures covering empty input, repeated and
-  alternating characters, long runs, whitespace, and Unicode. This brings the
-  collection to 26 implementations across 12 languages.
+  alternating characters, long runs, whitespace, and Unicode.
+- **[Binary search](tinyprograms/BinarySearch/)**: Go and Python implementations
+  that return the first matching index, with shared fixtures for duplicates,
+  missing values, empty lists, boundaries, and signed 64-bit integers.
 
-Run the new example in both languages:
+The collection now has 28 implementations across 12 languages.
+
+Run the local examples in both languages:
 
 ```sh
 cd tinyprograms
 python3 scripts/test.py --project RunLengthEncoding
+python3 scripts/test.py --project BinarySearch
 ```
 
 ## Run the Go implementations

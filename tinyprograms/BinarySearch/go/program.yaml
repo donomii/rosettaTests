@@ -1,0 +1,6 @@
+source: main.go
+prepare:
+  - go build -o binary-search main.go
+run: ./binary-search {PROGRAM}
+authors:
+  - donomii

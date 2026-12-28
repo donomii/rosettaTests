@@ -1,0 +1,4 @@
+source: main.py
+run: python3 main.py {PROGRAM}
+authors:
+  - donomii
