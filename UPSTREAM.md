@@ -7,9 +7,12 @@
 - Destination: `tinyprograms/`
 - License: MIT; copyright 2023 Phil Eaton. Full notice preserved in
   [`tinyprograms/LICENSE.MD`](tinyprograms/LICENSE.MD).
-- Import method: clone upstream and copy all 118 tracked files, preserving their
-  contents and executable permissions. The upstream `.git` directory is omitted;
-  this is a regular directory, not a submodule.
+- Import method: the original snapshot copied all 118 tracked files and their
+  executable permissions. A subsequent merge connects all 56 upstream commits
+  through the imported revision to this repository's `main` history, retaining
+  their original commit IDs, authors, dates, and messages. The merge keeps the
+  existing `tinyprograms/` files and local changes. This is a regular directory,
+  not a submodule; no history was squashed or rewritten.
 - Local modifications: `tinyprograms/UUIDv4/go/program.yaml` uses the qualified
   module name `github.com/donomii/rosettaTests/tinyprograms/uuid` instead of
   `uuid`, avoiding an ambiguous import with `/usr/lib/go/src/uuid` in the local
@@ -21,3 +24,16 @@
 The upstream README explicitly describes the collection as similar to Rosetta
 Code, with tests for the implementations. Its shared fixtures and language-specific
 `program.yaml` build/run instructions make it suitable as a Rosetta test corpus.
+
+## View the preserved history
+
+```sh
+git log --graph --oneline main
+git log 140012e86a76a20637cd6a0553d259abf31ac99f
+git log 140012e86a76a20637cd6a0553d259abf31ac99f -- AATree/go/main.go
+```
+
+Upstream commits retain their original root-relative paths; the current copy
+lives under `tinyprograms/`. The full ancestry travels with a normal clone of
+this repository. The local `tinyprograms` remote points to the upstream GitHub
+repository for future fetches.
