@@ -1,0 +1,6 @@
+source: main.go
+prepare:
+  - go build -o rle main.go
+run: ./rle {PROGRAM}
+authors:
+  - donomii

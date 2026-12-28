@@ -18,6 +18,20 @@ The snapshot includes 24 implementations across 11 languages. The original
 source, tests, documentation, attribution, and license are preserved.
 See [UPSTREAM.md](UPSTREAM.md) for provenance.
 
+## Local examples
+
+- **[Run-length encoding](tinyprograms/RunLengthEncoding/)**: Go and Python
+  implementations with shared fixtures covering empty input, repeated and
+  alternating characters, long runs, whitespace, and Unicode. This brings the
+  collection to 26 implementations across 12 languages.
+
+Run the new example in both languages:
+
+```sh
+cd tinyprograms
+python3 scripts/test.py --project RunLengthEncoding
+```
+
 ## Run the Go implementations
 
 Requires Go, Python 3, and the Python `PyYAML` package (`import yaml`).
