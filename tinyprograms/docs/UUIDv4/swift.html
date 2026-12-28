@@ -1,0 +1,119 @@
+<meta charset="UTF-8">
+<link href="/style.css" rel="stylesheet" type="text/css" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UUIDv4 in swiftTiny Programs: Rosetta code for implementations</title>
+
+<article>
+  
+  <a href="/">Tiny Programs</a>
+  <h1>UUIDv4 in swift</h1>
+  <a href="https://github.com/eatonphil/tinyprograms/blob/main/UUIDv4/swift/main.swift">Source</a>
+  <div class="authors">
+    <img src="https://github.com/eatonphil.png" / >
+    <span>Contributed by <a href="https://github.com/eatonphil">eatonphil</a></span>
+  </div>
+
+  <section>
+    <h2>Implementation</h2>
+    <div class="description">
+      
+      <p>A UUIDv4 generator.</p>
+<p>See <a href="https://www.rfc-editor.org/rfc/rfc4122">https://www.rfc-editor.org/rfc/rfc4122</a> for details.</p>
+
+      
+    </div>
+    <div class="highlight"><pre><span></span><span class="kd">import</span> <span class="nc">Foundation</span>
+
+<span class="k">guard</span> <span class="kd">let</span> <span class="nv">f</span> <span class="p">=</span> <span class="n">FileHandle</span><span class="p">(</span><span class="n">forReadingAtPath</span><span class="p">:</span> <span class="s">&quot;/dev/random&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="p">{</span>
+    <span class="bp">print</span><span class="p">(</span><span class="s">&quot;Could not open /dev/random&quot;</span><span class="p">)</span>
+    <span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="k">guard</span> <span class="kd">let</span> <span class="nv">read</span> <span class="p">=</span> <span class="k">try</span> <span class="n">f</span><span class="p">.</span><span class="n">read</span><span class="p">(</span><span class="n">upToCount</span><span class="p">:</span> <span class="mi">16</span><span class="p">)</span> <span class="k">else</span> <span class="p">{</span>
+    <span class="bp">print</span><span class="p">(</span><span class="s">&quot;Could not read any bytes&quot;</span><span class="p">)</span>
+    <span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="k">if</span> <span class="n">read</span><span class="p">.</span><span class="bp">count</span> <span class="o">!=</span> <span class="mi">16</span> <span class="p">{</span>
+    <span class="bp">print</span><span class="p">(</span><span class="s">&quot;Could not read 16 bytes&quot;</span><span class="p">)</span>
+    <span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">var</span> <span class="nv">buf</span><span class="p">:</span> <span class="p">[</span><span class="nb">UInt8</span><span class="p">]</span> <span class="p">=</span> <span class="nb">Array</span><span class="p">(</span><span class="n">read</span><span class="p">)</span>
+
+<span class="c1">// Set bit 6 to 0</span>
+<span class="n">buf</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">6</span><span class="p">)</span>
+<span class="c1">// Set bit 7 to 1</span>
+<span class="n">buf</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="o">|=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">7</span>
+
+<span class="c1">// Set version</span>
+<span class="n">buf</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">buf</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">buf</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="o">|=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">6</span>
+<span class="n">buf</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">7</span><span class="p">)</span>
+
+<span class="bp">print</span><span class="p">(</span><span class="nb">String</span><span class="p">(</span><span class="n">format</span><span class="p">:</span> <span class="s">&quot;%02x%02x%02x%02x-%02x%02x-%02x%02x-%02x%02x-%02x%02x%02x%02x%02x%02x&quot;</span><span class="p">,</span>
+             <span class="n">buf</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+             <span class="n">buf</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+             <span class="n">buf</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+             <span class="n">buf</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span>
+             <span class="c1">// -</span>
+             <span class="n">buf</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span>
+             <span class="n">buf</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span>
+             <span class="c1">// -</span>
+             <span class="n">buf</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span>
+             <span class="n">buf</span><span class="p">[</span><span class="mi">7</span><span class="p">],</span>
+             <span class="c1">// -</span>
+             <span class="n">buf</span><span class="p">[</span><span class="mi">8</span><span class="p">],</span>
+             <span class="n">buf</span><span class="p">[</span><span class="mi">9</span><span class="p">],</span>
+             <span class="c1">// -</span>
+             <span class="n">buf</span><span class="p">[</span><span class="mi">10</span><span class="p">],</span>
+             <span class="n">buf</span><span class="p">[</span><span class="mi">11</span><span class="p">],</span>
+             <span class="n">buf</span><span class="p">[</span><span class="mi">12</span><span class="p">],</span>
+             <span class="n">buf</span><span class="p">[</span><span class="mi">13</span><span class="p">],</span>
+             <span class="n">buf</span><span class="p">[</span><span class="mi">14</span><span class="p">],</span>
+             <span class="n">buf</span><span class="p">[</span><span class="mi">15</span><span class="p">]))</span>
+</pre></div>
+
+  </section>
+
+  <section>
+    <h2>Build and run</h2>
+    <p>These steps are linux only.</p>
+    <pre><code>$ swiftc main.swift
+
+$ ./main $myProgram</code></pre>
+  </section>
+
+  
+
+  <section>
+    <h2>All implementations</h2>
+    <ul>
+      
+      <li><a href="/UUIDv4/d.html">d</a></li>
+      
+      <li><a href="/UUIDv4/go.html">go (Reference)</a></li>
+      
+      <li><a href="/UUIDv4/java.html">java</a></li>
+      
+      <li><a href="/UUIDv4/ruby.html">ruby</a></li>
+      
+      <li><a href="/UUIDv4/rust.html">rust</a></li>
+      
+      <li><a href="/UUIDv4/swift.html">swift</a></li>
+      
+      <li><a href="/UUIDv4/zig.html">zig</a></li>
+      
+    </ul>
+  </section>
+
+
+  <footer>
+    <p>
+      <a href="https://github.com/eatonphil/tinyprograms/blob/main/LICENSE.MD">MIT Licensed</a>
+    </p>
+  </footer>
+</article>
+</script>

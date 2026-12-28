@@ -1,0 +1,251 @@
+<meta charset="UTF-8">
+<link href="/style.css" rel="stylesheet" type="text/css" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Brainfuck in sparkTiny Programs: Rosetta code for implementations</title>
+
+<article>
+  
+  <a href="/">Tiny Programs</a>
+  <h1>Brainfuck in spark</h1>
+  <a href="https://github.com/eatonphil/tinyprograms/blob/main/Brainfuck/spark/src/spark.adb">Source</a>
+  <div class="authors">
+    <img src="https://github.com/ceberly.png" / >
+    <span>Contributed by <a href="https://github.com/ceberly">ceberly</a></span>
+  </div>
+
+  <section>
+    <h2>Implementation</h2>
+    <div class="description">
+      
+      <p>An implementation of the Brainfuck programming language.</p>
+<p>See <a href="https://en.wikipedia.org/wiki/Brainfuck">https://en.wikipedia.org/wiki/Brainfuck</a> for details.</p>
+
+      
+    </div>
+    <div class="highlight"><pre><span></span><span class="kn">with</span> <span class="n">Ada.Text_IO</span><span class="p">;</span>      <span class="kn">use</span> <span class="n">Ada.Text_IO</span><span class="p">;</span>
+<span class="kn">with</span> <span class="n">Ada.Command_Line</span><span class="p">;</span> <span class="kn">use</span> <span class="n">Ada.Command_Line</span><span class="p">;</span>
+
+<span class="kd">procedure</span> <span class="nf">Spark</span> <span class="nf">with</span>
+   <span class="nf">SPARK_Mode</span> <span class="p">=&gt;</span> <span class="nf">On</span>
+<span class="kr">is</span>
+   <span class="kd">type</span> <span class="kt">Byte</span> <span class="kr">is</span> <span class="ow">mod</span> <span class="mi">256</span><span class="p">;</span>
+   <span class="c1">--  Also defines the max file size to be ~1MB</span>
+   <span class="kd">type</span> <span class="kt">Instruction_Pointer_Type</span> <span class="kr">is</span> <span class="ow">mod</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">;</span>
+
+   <span class="c1">--   Impose some reasonable bounds for this example.</span>
+   <span class="kd">subtype</span> <span class="kt">Data_Pointer_Type</span> <span class="kr">is</span> <span class="kt">Integer</span> <span class="kr">range</span> <span class="mi">0</span> <span class="p">..</span> <span class="mi">10_000</span><span class="p">;</span>
+   <span class="n">Data_Stack</span> <span class="p">:</span> <span class="kr">array</span> <span class="p">(</span><span class="n">Data_Pointer_Type</span><span class="p">&#39;</span><span class="na">Range</span><span class="p">)</span> <span class="kr">of</span> <span class="kt">Byte</span> <span class="p">:=</span> <span class="p">(</span><span class="kr">others</span> <span class="p">=&gt;</span> <span class="mi">0</span><span class="p">);</span>
+
+   <span class="c1">--  10k loop depth (really the number of nested &#39;[&#39; characters).</span>
+   <span class="kd">type</span> <span class="kt">Loop_Index_Type</span> <span class="kr">is</span> <span class="ow">mod</span> <span class="mi">10_000</span><span class="p">;</span>
+   <span class="n">Loop_Stack</span> <span class="p">:</span> <span class="kr">array</span> <span class="p">(</span><span class="n">Loop_Index_Type</span><span class="p">&#39;</span><span class="na">Range</span><span class="p">)</span> <span class="kr">of</span> <span class="n">Instruction_Pointer_Type</span> <span class="p">:=</span>
+     <span class="p">(</span><span class="kr">others</span> <span class="p">=&gt;</span> <span class="mi">0</span><span class="p">);</span>
+
+   <span class="nl">Loop_Stack_Index</span> <span class="p">:</span> <span class="kr">Loop</span><span class="mi">_</span><span class="n">Index_Type</span> <span class="p">:=</span> <span class="mi">0</span><span class="p">;</span>
+
+   <span class="n">Instruction_Pointer</span> <span class="p">:</span> <span class="n">Instruction_Pointer_Type</span> <span class="p">:=</span> <span class="mi">0</span><span class="p">;</span>
+   <span class="n">Data_Pointer</span>        <span class="p">:</span> <span class="n">Data_Pointer_Type</span>        <span class="p">:=</span> <span class="mi">0</span><span class="p">;</span>
+
+   <span class="c1">--   ~1MB file max</span>
+   <span class="n">Program</span> <span class="p">:</span> <span class="kr">array</span> <span class="p">(</span><span class="n">Instruction_Pointer_Type</span><span class="p">&#39;</span><span class="na">Range</span><span class="p">)</span> <span class="kr">of</span> <span class="kt">Character</span> <span class="p">:=</span>
+     <span class="p">(</span><span class="kr">others</span> <span class="p">=&gt;</span> <span class="n">ASCII</span><span class="p">.</span><span class="n">NUL</span><span class="p">);</span>
+
+   <span class="n">Had_Error</span> <span class="p">:</span> <span class="kt">Boolean</span> <span class="p">:=</span> <span class="kc">False</span><span class="p">;</span>
+
+   <span class="kd">procedure</span> <span class="nf">Read_Program</span>
+     <span class="p">(</span><span class="nv">File_Name</span> <span class="p">: </span><span class="nv">String</span><span class="p">;</span> <span class="nv">Len</span> <span class="p">: </span><span class="nv">out</span> <span class="nv">Instruction_Pointer_Type</span><span class="p">)</span> <span class="kn">with</span>
+      <span class="n">Global</span> <span class="p">=&gt;</span> <span class="p">(</span><span class="n">In_Out</span> <span class="p">=&gt;</span> <span class="p">(</span><span class="n">Ada</span><span class="p">.</span><span class="n">Text_IO</span><span class="p">.</span><span class="n">File_System</span><span class="p">,</span> <span class="n">Program</span><span class="p">))</span>
+   <span class="kr">is</span>
+      <span class="n">File</span>  <span class="p">:</span> <span class="n">Ada</span><span class="p">.</span><span class="n">Text_IO</span><span class="p">.</span><span class="kt">File_Type</span><span class="p">;</span>
+      <span class="n">Input</span> <span class="p">:</span> <span class="kt">Character</span><span class="p">;</span>
+   <span class="kr">begin</span>
+      <span class="n">Ada</span><span class="p">.</span><span class="n">Text_IO</span><span class="p">.</span><span class="n">Open</span> <span class="p">(</span><span class="n">File</span><span class="p">,</span> <span class="n">Ada</span><span class="p">.</span><span class="n">Text_IO</span><span class="p">.</span><span class="n">In_File</span><span class="p">,</span> <span class="n">File_Name</span><span class="p">);</span>
+      <span class="kr">pragma</span> <span class="cp">Assert</span> <span class="p">(</span><span class="n">Ada</span><span class="p">.</span><span class="n">Text_IO</span><span class="p">.</span><span class="n">Is_Open</span> <span class="p">(</span><span class="n">File</span><span class="p">));</span>
+
+      <span class="n">Len</span> <span class="p">:=</span> <span class="mi">0</span><span class="p">;</span>
+
+      <span class="kr">loop</span>
+         <span class="kr">if</span> <span class="n">Len</span> <span class="o">=</span> <span class="n">Instruction_Pointer_Type</span><span class="p">&#39;</span><span class="na">Last</span> <span class="kr">then</span>
+            <span class="n">Put_Line</span> <span class="p">(</span><span class="s">&quot;Program is too big, sorry&quot;</span><span class="p">);</span>
+            <span class="kr">exit</span><span class="p">;</span>
+         <span class="kr">end</span> <span class="kr">if</span><span class="p">;</span>
+
+         <span class="n">Ada</span><span class="p">.</span><span class="n">Text_IO</span><span class="p">.</span><span class="n">Get</span> <span class="p">(</span><span class="n">File</span><span class="p">,</span> <span class="n">Input</span><span class="p">);</span>
+         <span class="n">Program</span> <span class="p">(</span><span class="n">Len</span><span class="p">)</span> <span class="p">:=</span> <span class="n">Input</span><span class="p">;</span>
+
+         <span class="n">Len</span> <span class="p">:=</span> <span class="n">Len</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+         <span class="kr">exit</span> <span class="kr">when</span> <span class="n">Ada</span><span class="p">.</span><span class="n">Text_IO</span><span class="p">.</span><span class="n">End_Of_File</span> <span class="p">(</span><span class="n">File</span><span class="p">);</span>
+      <span class="kr">end</span> <span class="kr">loop</span><span class="p">;</span>
+
+      <span class="n">Ada</span><span class="p">.</span><span class="n">Text_IO</span><span class="p">.</span><span class="n">Close</span> <span class="p">(</span><span class="n">File</span><span class="p">);</span>
+      <span class="kr">pragma</span> <span class="cp">Assert</span> <span class="p">(</span><span class="n">Ada</span><span class="p">.</span><span class="n">Text_IO</span><span class="p">.</span><span class="n">Is_Open</span> <span class="p">(</span><span class="n">File</span><span class="p">)</span> <span class="o">=</span> <span class="kc">False</span><span class="p">);</span>
+   <span class="kr">end</span> <span class="nf">Read_Program</span><span class="p">;</span>
+
+   <span class="kd">procedure</span> <span class="nf">Step</span> <span class="nf">with</span>
+      <span class="nf">Global</span> <span class="p">=&gt;</span>
+      <span class="p">(</span><span class="nv">In_Out</span> <span class="p">=&gt;</span>
+         <span class="p">(</span><span class="nv">Data_Pointer</span><span class="p">,</span> <span class="nv">Data_Stack</span><span class="p">,</span> <span class="nv">Had_Error</span><span class="p">,</span> <span class="nv">Instruction_Pointer</span><span class="p">,</span> <span class="nv">Loop_Stack</span><span class="p">,</span>
+          <span class="nv">Loop_Stack_Index</span><span class="p">,</span> <span class="nv">Ada</span><span class="p">.</span><span class="nv">Text_IO</span><span class="p">.</span><span class="nv">File_System</span><span class="p">),</span>
+       <span class="n">Input</span> <span class="p">=&gt;</span> <span class="n">Program</span><span class="p">)</span>
+   <span class="kr">is</span>
+      <span class="n">Loop_Stack_Depth</span> <span class="p">:</span> <span class="kt">Integer</span><span class="p">;</span>
+      <span class="n">Loop_End</span>         <span class="p">:</span> <span class="n">Instruction_Pointer_Type</span><span class="p">;</span>
+   <span class="kr">begin</span>
+      <span class="kr">case</span> <span class="n">Program</span> <span class="p">(</span><span class="n">Instruction_Pointer</span><span class="p">)</span> <span class="kr">is</span>
+         <span class="kr">when</span> <span class="s s-Character">&#39;&gt;&#39;</span> <span class="p">=&gt;</span>
+            <span class="kr">if</span> <span class="n">Data_Pointer</span> <span class="o">=</span> <span class="n">Data_Pointer_Type</span><span class="p">&#39;</span><span class="na">Last</span> <span class="kr">then</span>
+               <span class="n">Had_Error</span> <span class="p">:=</span> <span class="kc">True</span><span class="p">;</span>
+               <span class="kr">return</span><span class="p">;</span>
+            <span class="kr">end</span> <span class="kr">if</span><span class="p">;</span>
+
+            <span class="n">Data_Pointer</span> <span class="p">:=</span> <span class="n">Data_Pointer</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+         <span class="kr">when</span> <span class="s s-Character">&#39;&lt;&#39;</span> <span class="p">=&gt;</span>
+            <span class="kr">if</span> <span class="n">Data_Pointer</span> <span class="o">=</span> <span class="n">Data_Pointer_Type</span><span class="p">&#39;</span><span class="na">First</span> <span class="kr">then</span>
+               <span class="n">Had_Error</span> <span class="p">:=</span> <span class="kc">True</span><span class="p">;</span>
+               <span class="kr">return</span><span class="p">;</span>
+            <span class="kr">end</span> <span class="kr">if</span><span class="p">;</span>
+
+            <span class="n">Data_Pointer</span> <span class="p">:=</span> <span class="n">Data_Pointer</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span>
+         <span class="kr">when</span> <span class="s s-Character">&#39;+&#39;</span> <span class="p">=&gt;</span>
+            <span class="n">Data_Stack</span> <span class="p">(</span><span class="n">Data_Pointer</span><span class="p">)</span> <span class="p">:=</span> <span class="n">Data_Stack</span> <span class="p">(</span><span class="n">Data_Pointer</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+         <span class="kr">when</span> <span class="s s-Character">&#39;-&#39;</span> <span class="p">=&gt;</span>
+            <span class="n">Data_Stack</span> <span class="p">(</span><span class="n">Data_Pointer</span><span class="p">)</span> <span class="p">:=</span> <span class="n">Data_Stack</span> <span class="p">(</span><span class="n">Data_Pointer</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span>
+         <span class="kr">when</span> <span class="s s-Character">&#39;.&#39;</span> <span class="p">=&gt;</span>
+            <span class="n">Put</span> <span class="p">(</span><span class="n">Item</span> <span class="p">=&gt;</span> <span class="kt">Character</span><span class="p">&#39;</span><span class="na">Val</span> <span class="p">(</span><span class="n">Data_Stack</span> <span class="p">(</span><span class="n">Data_Pointer</span><span class="p">)));</span>
+         <span class="kr">when</span> <span class="s s-Character">&#39;[&#39;</span> <span class="p">=&gt;</span>
+            <span class="n">Loop_Stack_Depth</span> <span class="p">:=</span> <span class="mi">1</span><span class="p">;</span>
+            <span class="n">Loop_End</span>         <span class="p">:=</span> <span class="n">Instruction_Pointer</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+
+            <span class="kr">while</span> <span class="n">Loop_Stack_Depth</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="kr">loop</span>
+               <span class="kr">if</span> <span class="n">Loop_Stack_Depth</span> <span class="o">=</span> <span class="kt">Integer</span><span class="p">&#39;</span><span class="na">Last</span> <span class="kr">then</span>
+                  <span class="n">Had_Error</span> <span class="p">:=</span> <span class="kc">True</span><span class="p">;</span>
+                  <span class="kr">exit</span><span class="p">;</span>
+               <span class="kr">end</span> <span class="kr">if</span><span class="p">;</span>
+
+               <span class="kr">case</span> <span class="n">Program</span> <span class="p">(</span><span class="n">Loop_End</span><span class="p">)</span> <span class="kr">is</span>
+                  <span class="kr">when</span> <span class="s s-Character">&#39;[&#39;</span> <span class="p">=&gt;</span>
+                     <span class="n">Loop_Stack_Depth</span> <span class="p">:=</span> <span class="n">Loop_Stack_Depth</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+                  <span class="kr">when</span> <span class="s s-Character">&#39;]&#39;</span> <span class="p">=&gt;</span>
+                     <span class="n">Loop_Stack_Depth</span> <span class="p">:=</span> <span class="n">Loop_Stack_Depth</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span>
+                  <span class="kr">when</span> <span class="kr">others</span> <span class="p">=&gt;</span>
+                     <span class="kc">null</span><span class="p">;</span>
+               <span class="kr">end</span> <span class="kr">case</span><span class="p">;</span>
+
+               <span class="n">Loop_End</span> <span class="p">:=</span> <span class="n">Loop_End</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+            <span class="kr">end</span> <span class="kr">loop</span><span class="p">;</span>
+
+            <span class="kr">if</span> <span class="n">Data_Stack</span> <span class="p">(</span><span class="n">Data_Pointer</span><span class="p">)</span> <span class="o">=</span> <span class="mi">0</span> <span class="kr">then</span>
+               <span class="n">Instruction_Pointer</span> <span class="p">:=</span> <span class="n">Loop_End</span><span class="p">;</span>
+            <span class="kr">else</span>
+               <span class="n">Loop_Stack</span> <span class="p">(</span><span class="n">Loop_Stack_Index</span><span class="p">)</span> <span class="p">:=</span> <span class="n">Instruction_Pointer</span><span class="p">;</span>
+               <span class="n">Loop_Stack_Index</span>              <span class="p">:=</span> <span class="n">Loop_Stack_Index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+            <span class="kr">end</span> <span class="kr">if</span><span class="p">;</span>
+         <span class="kr">when</span> <span class="s s-Character">&#39;]&#39;</span> <span class="p">=&gt;</span>
+            <span class="n">Loop_Stack_Index</span> <span class="p">:=</span> <span class="n">Loop_Stack_Index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span>
+
+            <span class="kr">if</span> <span class="n">Data_Stack</span> <span class="p">(</span><span class="n">Data_Pointer</span><span class="p">)</span> <span class="o">/=</span> <span class="mi">0</span> <span class="kr">then</span>
+               <span class="n">Instruction_Pointer</span> <span class="p">:=</span> <span class="n">Loop_Stack</span> <span class="p">(</span><span class="n">Loop_Stack_Index</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span>
+            <span class="kr">end</span> <span class="kr">if</span><span class="p">;</span>
+         <span class="kr">when</span> <span class="s s-Character">&#39;,&#39;</span> <span class="p">=&gt;</span>
+            <span class="c1">--   TODO: support input.</span>
+            <span class="n">Had_Error</span> <span class="p">:=</span> <span class="kc">True</span><span class="p">;</span>
+         <span class="kr">when</span> <span class="kr">others</span> <span class="p">=&gt;</span>
+            <span class="n">Had_Error</span> <span class="p">:=</span> <span class="kc">True</span><span class="p">;</span>
+      <span class="kr">end</span> <span class="kr">case</span><span class="p">;</span>
+   <span class="kr">end</span> <span class="nf">Step</span><span class="p">;</span>
+
+   <span class="c1">--   Begin actual main :)</span>
+   <span class="n">Len</span> <span class="p">:</span> <span class="n">Instruction_Pointer_Type</span><span class="p">;</span>
+<span class="kr">begin</span>
+   <span class="kr">if</span> <span class="n">Argument_Count</span> <span class="o">/=</span> <span class="mi">1</span> <span class="kr">then</span>
+      <span class="n">Put_Line</span> <span class="p">(</span><span class="s">&quot;usage: ./spark &lt;file&gt;&quot;</span><span class="p">);</span>
+      <span class="kr">return</span><span class="p">;</span>
+   <span class="kr">end</span> <span class="kr">if</span><span class="p">;</span>
+
+   <span class="kr">declare</span>
+      <span class="no">File_Name</span> <span class="p">:</span> <span class="kr">constant</span> <span class="kt">String</span> <span class="p">:=</span> <span class="n">Argument</span> <span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+   <span class="kr">begin</span>
+      <span class="n">Read_Program</span> <span class="p">(</span><span class="n">File_Name</span><span class="p">,</span> <span class="n">Len</span><span class="p">);</span>
+   <span class="kr">end</span><span class="p">;</span>
+
+   <span class="kr">while</span> <span class="n">Instruction_Pointer</span> <span class="o">&lt;</span> <span class="n">Len</span> <span class="kr">loop</span>
+      <span class="n">Step</span><span class="p">;</span>
+
+      <span class="kr">if</span> <span class="n">Had_Error</span> <span class="kr">then</span>
+         <span class="n">Put_Line</span> <span class="p">(</span><span class="s">&quot;Something spooky happened...&quot;</span><span class="p">);</span>
+         <span class="kr">exit</span><span class="p">;</span>
+      <span class="kr">end</span> <span class="kr">if</span><span class="p">;</span>
+
+      <span class="n">Instruction_Pointer</span> <span class="p">:=</span> <span class="n">Instruction_Pointer</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+   <span class="kr">end</span> <span class="kr">loop</span><span class="p">;</span>
+<span class="kr">end</span> <span class="nf">Spark</span><span class="p">;</span>
+</pre></div>
+
+  </section>
+
+  <section>
+    <h2>Build and run</h2>
+    <p>These steps are linux only.</p>
+    <pre><code>$ alr --non-interactive init --bin --in-place spark
+$ alr build
+$ alr gnatprove
+
+$ ./bin/spark $myProgram</code></pre>
+  </section>
+
+  
+  <section>
+    <h2>Notes</h2>
+    <ul>
+      
+      <li><p>In keeping with the spirit of <code>tinyprograms</code> we don't include the Alire package manager files here.</p>
+</li>
+      
+      <li><p>You can use the <code>--in-place</code> init above or you can work around this and rely on <code>.gitignore</code></p>
+</li>
+      
+      <li><p>If you want to use Alire - Follow the instructions for downloading and setting up Alire https://alire.ada.dev - Run the proofs with <code>alr gnatprove</code>. - Run the example program with <code>alr run --args=../_tests/helloworld.bf</code>.</p>
+</li>
+      
+    </ul>
+  </section>
+  
+
+  <section>
+    <h2>All implementations</h2>
+    <ul>
+      
+      <li><a href="/Brainfuck/d.html">d</a></li>
+      
+      <li><a href="/Brainfuck/freepascal.html">freepascal</a></li>
+      
+      <li><a href="/Brainfuck/go.html">go (Reference)</a></li>
+      
+      <li><a href="/Brainfuck/java.html">java</a></li>
+      
+      <li><a href="/Brainfuck/ocaml.html">ocaml</a></li>
+      
+      <li><a href="/Brainfuck/r.html">r</a></li>
+      
+      <li><a href="/Brainfuck/ruby.html">ruby</a></li>
+      
+      <li><a href="/Brainfuck/rust.html">rust</a></li>
+      
+      <li><a href="/Brainfuck/spark.html">spark</a></li>
+      
+      <li><a href="/Brainfuck/swift.html">swift</a></li>
+      
+      <li><a href="/Brainfuck/zig.html">zig</a></li>
+      
+    </ul>
+  </section>
+
+
+  <footer>
+    <p>
+      <a href="https://github.com/eatonphil/tinyprograms/blob/main/LICENSE.MD">MIT Licensed</a>
+    </p>
+  </footer>
+</article>
+</script>

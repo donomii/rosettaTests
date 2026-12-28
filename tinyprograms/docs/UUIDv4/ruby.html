@@ -1,0 +1,86 @@
+<meta charset="UTF-8">
+<link href="/style.css" rel="stylesheet" type="text/css" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UUIDv4 in rubyTiny Programs: Rosetta code for implementations</title>
+
+<article>
+  
+  <a href="/">Tiny Programs</a>
+  <h1>UUIDv4 in ruby</h1>
+  <a href="https://github.com/eatonphil/tinyprograms/blob/main/UUIDv4/ruby/main.rb">Source</a>
+  <div class="authors">
+    <img src="https://github.com/kddnewton.png" / >
+    <span>Contributed by <a href="https://github.com/kddnewton">kddnewton</a></span>
+  </div>
+
+  <section>
+    <h2>Implementation</h2>
+    <div class="description">
+      
+      <p>A UUIDv4 generator.</p>
+<p>See <a href="https://www.rfc-editor.org/rfc/rfc4122">https://www.rfc-editor.org/rfc/rfc4122</a> for details.</p>
+
+      
+    </div>
+    <div class="highlight"><pre><span></span><span class="no">File</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;/dev/random&quot;</span><span class="p">)</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="o">|</span><span class="n">file</span><span class="o">|</span>
+<span class="w">  </span><span class="n">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">file</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span><span class="o">.</span><span class="n">bytes</span>
+
+<span class="w">  </span><span class="c1"># Set bit 6 to 0</span>
+<span class="w">  </span><span class="n">buffer</span><span class="o">[</span><span class="mi">8</span><span class="o">]</span><span class="w"> </span><span class="o">&amp;=</span><span class="w"> </span><span class="o">~</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">6</span><span class="p">);</span>
+<span class="w">  </span><span class="c1"># Set bit 7 to 1</span>
+<span class="w">  </span><span class="n">buffer</span><span class="o">[</span><span class="mi">8</span><span class="o">]</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">7</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1"># Set version</span>
+<span class="w">  </span><span class="n">buffer</span><span class="o">[</span><span class="mi">6</span><span class="o">]</span><span class="w"> </span><span class="o">&amp;=</span><span class="w"> </span><span class="o">~</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span>
+<span class="w">  </span><span class="n">buffer</span><span class="o">[</span><span class="mi">6</span><span class="o">]</span><span class="w"> </span><span class="o">&amp;=</span><span class="w"> </span><span class="o">~</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
+<span class="w">  </span><span class="n">buffer</span><span class="o">[</span><span class="mi">6</span><span class="o">]</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">6</span><span class="p">);</span>
+<span class="w">  </span><span class="n">buffer</span><span class="o">[</span><span class="mi">6</span><span class="o">]</span><span class="w"> </span><span class="o">&amp;=</span><span class="w"> </span><span class="o">~</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">7</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">chars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buffer</span><span class="o">.</span><span class="n">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">|</span><span class="n">byte</span><span class="o">|</span><span class="w"> </span><span class="s2">&quot;%02x&quot;</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">byte</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="n">segments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="n">chars</span><span class="o">[</span><span class="mi">0</span><span class="o">..</span><span class="mi">3</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="n">chars</span><span class="o">[</span><span class="mi">4</span><span class="o">..</span><span class="mi">5</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="n">chars</span><span class="o">[</span><span class="mi">6</span><span class="o">..</span><span class="mi">7</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="n">chars</span><span class="o">[</span><span class="mi">8</span><span class="o">..</span><span class="mi">9</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="n">chars</span><span class="o">[</span><span class="mi">10</span><span class="o">..</span><span class="mi">15</span><span class="o">]]</span>
+
+<span class="w">  </span><span class="nb">puts</span><span class="w"> </span><span class="n">segments</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="o">&amp;</span><span class="ss">:join</span><span class="p">)</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">)</span>
+<span class="k">end</span>
+</pre></div>
+
+  </section>
+
+  <section>
+    <h2>Build and run</h2>
+    <p>These steps are linux only.</p>
+    <pre><code>
+$ ruby main.rb</code></pre>
+  </section>
+
+  
+
+  <section>
+    <h2>All implementations</h2>
+    <ul>
+      
+      <li><a href="/UUIDv4/d.html">d</a></li>
+      
+      <li><a href="/UUIDv4/go.html">go (Reference)</a></li>
+      
+      <li><a href="/UUIDv4/java.html">java</a></li>
+      
+      <li><a href="/UUIDv4/ruby.html">ruby</a></li>
+      
+      <li><a href="/UUIDv4/rust.html">rust</a></li>
+      
+      <li><a href="/UUIDv4/swift.html">swift</a></li>
+      
+      <li><a href="/UUIDv4/zig.html">zig</a></li>
+      
+    </ul>
+  </section>
+
+
+  <footer>
+    <p>
+      <a href="https://github.com/eatonphil/tinyprograms/blob/main/LICENSE.MD">MIT Licensed</a>
+    </p>
+  </footer>
+</article>
+</script>

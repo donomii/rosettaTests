@@ -1,0 +1,198 @@
+<meta charset="UTF-8">
+<link href="/style.css" rel="stylesheet" type="text/css" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Brainfuck in freepascalTiny Programs: Rosetta code for implementations</title>
+
+<article>
+  
+  <a href="/">Tiny Programs</a>
+  <h1>Brainfuck in freepascal</h1>
+  <a href="https://github.com/eatonphil/tinyprograms/blob/main/Brainfuck/freepascal/main.pp">Source</a>
+  <div class="authors">
+    <img src="https://github.com/eatonphil.png" / >
+    <span>Contributed by <a href="https://github.com/eatonphil">eatonphil</a></span>
+  </div>
+
+  <section>
+    <h2>Implementation</h2>
+    <div class="description">
+      
+      <p>An implementation of the Brainfuck programming language.</p>
+<p>See <a href="https://en.wikipedia.org/wiki/Brainfuck">https://en.wikipedia.org/wiki/Brainfuck</a> for details.</p>
+
+      
+    </div>
+    <div class="highlight"><pre><span></span><span class="cm">{$MODE objfpc}</span>
+
+<span class="k">program</span><span class="w"> </span><span class="n">Brainfuck</span><span class="o">;</span>
+
+<span class="k">uses</span><span class="w"> </span><span class="n">Sysutils</span><span class="o">;</span>
+
+<span class="k">function</span><span class="w"> </span><span class="nf">readFile</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">fileName</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span>
+<span class="k">var</span><span class="w"> </span><span class="n">c</span><span class="o">:</span><span class="w"> </span><span class="kt">char</span><span class="o">;</span>
+<span class="k">var</span><span class="w"> </span><span class="n">fp</span><span class="o">:</span><span class="w"> </span><span class="k">file</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="kt">char</span><span class="o">;</span>
+<span class="k">begin</span>
+<span class="w">  </span><span class="bp">result</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s">&#39;&#39;</span><span class="o">;</span>
+
+<span class="w">  </span><span class="n">assign</span><span class="p">(</span><span class="n">fp</span><span class="o">,</span><span class="w"> </span><span class="n">fileName</span><span class="p">)</span><span class="o">;</span>
+<span class="w">  </span><span class="nb">reset</span><span class="p">(</span><span class="n">fp</span><span class="p">)</span><span class="o">;</span>
+
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="nb">eof</span><span class="p">(</span><span class="n">fp</span><span class="p">)</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="k">begin</span>
+<span class="w">    </span><span class="nb">read</span><span class="p">(</span><span class="n">fp</span><span class="o">,</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="o">;</span>
+<span class="w">    </span><span class="bp">result</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="bp">result</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">c</span><span class="o">;</span>
+<span class="w">  </span><span class="k">end</span><span class="o">;</span>
+
+<span class="w">  </span><span class="nb">close</span><span class="p">(</span><span class="n">fp</span><span class="p">)</span><span class="o">;</span>
+<span class="k">end</span><span class="o">;</span>
+
+<span class="k">type</span><span class="w"> </span><span class="n">generic</span><span class="w"> </span><span class="n">vector</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">class</span>
+<span class="w">  </span><span class="n">items</span><span class="o">:</span><span class="w"> </span><span class="k">array</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="n">T</span><span class="o">;</span>
+<span class="w">  </span><span class="kp">index</span><span class="o">:</span><span class="w"> </span><span class="kt">int64</span><span class="o">;</span>
+<span class="w">  </span><span class="k">procedure</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="n">value</span><span class="o">:</span><span class="w"> </span><span class="n">T</span><span class="p">)</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">pop</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="n">T</span><span class="o">;</span>
+<span class="k">end</span><span class="o">;</span>
+
+<span class="k">procedure</span><span class="w"> </span><span class="nc">vector</span><span class="o">.</span><span class="nf">add</span><span class="p">(</span><span class="n">value</span><span class="o">:</span><span class="w"> </span><span class="n">T</span><span class="p">)</span><span class="o">;</span>
+<span class="k">begin</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nil</span><span class="p">)</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="p">(</span><span class="nb">length</span><span class="p">(</span><span class="n">items</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kp">index</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">setlength</span><span class="p">(</span><span class="n">items</span><span class="o">,</span><span class="w"> </span><span class="p">(</span><span class="kp">index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="o">;</span>
+
+<span class="w">  </span><span class="n">items</span><span class="p">[</span><span class="kp">index</span><span class="p">]</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">value</span><span class="o">;</span>
+<span class="w">  </span><span class="kp">index</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="o">;</span>
+<span class="k">end</span><span class="o">;</span>
+
+<span class="k">function</span><span class="w"> </span><span class="nc">vector</span><span class="o">.</span><span class="nf">pop</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="n">T</span><span class="o">;</span>
+<span class="k">begin</span>
+<span class="w">  </span><span class="kp">index</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">1</span><span class="o">;</span>
+<span class="w">  </span><span class="bp">result</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">items</span><span class="p">[</span><span class="kp">index</span><span class="p">]</span><span class="o">;</span>
+<span class="k">end</span><span class="o">;</span>
+
+<span class="k">type</span><span class="w"> </span><span class="n">IVector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">specialize</span><span class="w"> </span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">integer</span><span class="o">&gt;;</span>
+
+<span class="k">var</span><span class="w"> </span><span class="n">prog</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span>
+<span class="k">var</span><span class="w"> </span><span class="n">instrPointer</span><span class="o">:</span><span class="w"> </span><span class="kt">integer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="o">;</span>
+<span class="k">var</span><span class="w"> </span><span class="n">dataPointer</span><span class="o">:</span><span class="w"> </span><span class="kt">integer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="o">;</span>
+<span class="k">var</span><span class="w"> </span><span class="n">data</span><span class="o">:</span><span class="w"> </span><span class="k">array</span><span class="p">[</span><span class="mi">0</span><span class="o">..</span><span class="mi">30000</span><span class="p">]</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="kt">byte</span><span class="o">;</span>
+<span class="k">var</span><span class="w"> </span><span class="n">instrStack</span><span class="o">:</span><span class="w"> </span><span class="n">ivector</span><span class="o">;</span>
+
+<span class="c1">// Used by &#39;[&#39; case</span>
+<span class="k">var</span><span class="w"> </span><span class="n">bracketStack</span><span class="o">:</span><span class="w"> </span><span class="kt">integer</span><span class="o">;</span>
+<span class="k">var</span><span class="w"> </span><span class="n">closingBracket</span><span class="o">:</span><span class="w"> </span><span class="kt">integer</span><span class="o">;</span>
+
+<span class="c1">// Used by &#39;]&#39; case</span>
+<span class="k">var</span><span class="w"> </span><span class="n">last</span><span class="o">:</span><span class="w"> </span><span class="kt">integer</span><span class="o">;</span>
+
+<span class="k">begin</span>
+<span class="w">  </span><span class="n">instrStack</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">ivector</span><span class="o">.</span><span class="n">create</span><span class="o">;</span>
+<span class="w">  </span><span class="nb">fillchar</span><span class="p">(</span><span class="n">data</span><span class="o">,</span><span class="w"> </span><span class="nb">length</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="o">;</span>
+
+<span class="w">  </span><span class="n">prog</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">readFile</span><span class="p">(</span><span class="nb">paramStr</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span><span class="o">;</span>
+
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="n">instrPointer</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nb">length</span><span class="p">(</span><span class="n">prog</span><span class="p">)</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="k">begin</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">prog</span><span class="p">[</span><span class="n">instrPointer</span><span class="p">])</span><span class="w"> </span><span class="k">of</span>
+<span class="w">      </span><span class="s">&#39;&gt;&#39;</span><span class="o">:</span><span class="w"> </span><span class="n">dataPointer</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="o">;</span>
+<span class="w">      </span><span class="s">&#39;&lt;&#39;</span><span class="o">:</span><span class="w"> </span><span class="n">dataPointer</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">1</span><span class="o">;</span>
+<span class="w">      </span><span class="s">&#39;+&#39;</span><span class="o">:</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">dataPointer</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="kt">byte</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">;</span>
+<span class="w">      </span><span class="s">&#39;-&#39;</span><span class="o">:</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">dataPointer</span><span class="p">]</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="kt">byte</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">;</span>
+<span class="w">      </span><span class="s">&#39;.&#39;</span><span class="o">:</span><span class="w"> </span><span class="nb">write</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">dataPointer</span><span class="p">]))</span><span class="o">;</span>
+<span class="w">      </span><span class="s">&#39;[&#39;</span><span class="o">:</span>
+<span class="w">        </span><span class="c1">// Find the equivalent (potentially nested) ending &#39;]&#39;</span>
+<span class="w">        </span><span class="k">begin</span>
+<span class="w">	  </span><span class="n">bracketStack</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">1</span><span class="o">;</span>
+<span class="w">	  </span><span class="n">closingBracket</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">instrPointer</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="o">;</span>
+<span class="w">          </span><span class="k">while</span><span class="w"> </span><span class="n">bracketStack</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">do</span>
+<span class="w">	  </span><span class="k">begin</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">prog</span><span class="p">[</span><span class="n">closingBracket</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#39;[&#39;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">	      </span><span class="n">bracketStack</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="o">;</span>
+<span class="w">	    </span><span class="k">if</span><span class="w"> </span><span class="n">prog</span><span class="p">[</span><span class="n">closingBracket</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#39;]&#39;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">	    </span><span class="k">begin</span>
+<span class="w">	      </span><span class="n">bracketStack</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">1</span><span class="o">;</span>
+<span class="w">	    </span><span class="k">end</span><span class="o">;</span>
+
+<span class="w">            </span><span class="n">closingBracket</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="o">;</span>
+<span class="w">	  </span><span class="k">end</span><span class="o">;</span>
+
+<span class="w">          </span><span class="k">if</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">dataPointer</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">then</span>
+<span class="w">	    </span><span class="n">instrPointer</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">closingBracket</span>
+<span class="w">          </span><span class="k">else</span><span class="w"> </span><span class="n">instrStack</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">instrPointer</span><span class="p">)</span><span class="o">;</span>
+<span class="w">	</span><span class="k">end</span><span class="o">;</span>
+<span class="w">      </span><span class="s">&#39;]&#39;</span><span class="o">:</span>
+<span class="w">        </span><span class="k">begin</span>
+<span class="w">	  </span><span class="n">last</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">instrStack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span><span class="o">;</span>
+<span class="w">          </span><span class="k">if</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">dataPointer</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">then</span>
+<span class="w">	    </span><span class="n">instrPointer</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="o">;</span>
+<span class="w">	</span><span class="k">end</span><span class="o">;</span>
+<span class="w">    </span><span class="k">end</span><span class="o">;</span>
+
+<span class="w">    </span><span class="n">instrPointer</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="o">;</span>
+<span class="w">  </span><span class="k">end</span><span class="o">;</span>
+
+<span class="w">  </span><span class="nb">FreeAndNil</span><span class="p">(</span><span class="n">instrStack</span><span class="p">)</span><span class="o">;</span>
+<span class="k">end</span><span class="o">.</span>
+</pre></div>
+
+  </section>
+
+  <section>
+    <h2>Build and run</h2>
+    <p>These steps are linux only.</p>
+    <pre><code>$ fpc -gl main.pp
+
+$ ./main $myProgram</code></pre>
+  </section>
+
+  
+  <section>
+    <h2>Notes</h2>
+    <ul>
+      
+      <li><p>There has to be a better way to read files than character at a time. I tried using <code>ReadFile</code> but it just wouldn't read the whole file!</p>
+</li>
+      
+      <li><p>Maybe there's a builtin resizable array and this custom vector type is not necessary. The probably with <code>array</code> is that it doesn't have a separate concept of capacity versus length. So an <code>append</code> function for it without a new type would have to increase the size of the array every time you insert which is not efficient.</p>
+</li>
+      
+    </ul>
+  </section>
+  
+
+  <section>
+    <h2>All implementations</h2>
+    <ul>
+      
+      <li><a href="/Brainfuck/d.html">d</a></li>
+      
+      <li><a href="/Brainfuck/freepascal.html">freepascal</a></li>
+      
+      <li><a href="/Brainfuck/go.html">go (Reference)</a></li>
+      
+      <li><a href="/Brainfuck/java.html">java</a></li>
+      
+      <li><a href="/Brainfuck/ocaml.html">ocaml</a></li>
+      
+      <li><a href="/Brainfuck/r.html">r</a></li>
+      
+      <li><a href="/Brainfuck/ruby.html">ruby</a></li>
+      
+      <li><a href="/Brainfuck/rust.html">rust</a></li>
+      
+      <li><a href="/Brainfuck/spark.html">spark</a></li>
+      
+      <li><a href="/Brainfuck/swift.html">swift</a></li>
+      
+      <li><a href="/Brainfuck/zig.html">zig</a></li>
+      
+    </ul>
+  </section>
+
+
+  <footer>
+    <p>
+      <a href="https://github.com/eatonphil/tinyprograms/blob/main/LICENSE.MD">MIT Licensed</a>
+    </p>
+  </footer>
+</article>
+</script>

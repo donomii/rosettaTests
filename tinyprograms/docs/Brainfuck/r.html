@@ -1,0 +1,126 @@
+<meta charset="UTF-8">
+<link href="/style.css" rel="stylesheet" type="text/css" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Brainfuck in rTiny Programs: Rosetta code for implementations</title>
+
+<article>
+  
+  <a href="/">Tiny Programs</a>
+  <h1>Brainfuck in r</h1>
+  <a href="https://github.com/eatonphil/tinyprograms/blob/main/Brainfuck/r/bf.R">Source</a>
+  <div class="authors">
+    <img src="https://github.com/spasticus74.png" / >
+    <span>Contributed by <a href="https://github.com/spasticus74">spasticus74</a></span>
+  </div>
+
+  <section>
+    <h2>Implementation</h2>
+    <div class="description">
+      
+      <p>An implementation of the Brainfuck programming language.</p>
+<p>See <a href="https://en.wikipedia.org/wiki/Brainfuck">https://en.wikipedia.org/wiki/Brainfuck</a> for details.</p>
+
+      
+    </div>
+    <div class="highlight"><pre><span></span><span class="n">args</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">commandArgs</span><span class="p">(</span><span class="n">trailingOnly</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+
+<span class="n">program</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">strsplit</span><span class="p">(</span><span class="nf">readChar</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="m">1</span><span class="p">],</span><span class="w"> </span><span class="nf">file.info</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="m">1</span><span class="p">])</span><span class="o">$</span><span class="n">size</span><span class="p">),</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)[[</span><span class="m">1</span><span class="p">]]</span>
+
+<span class="n">dataStack</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="nf">rep</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">30000</span><span class="p">))</span>
+<span class="n">dataPointer</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span>
+
+<span class="n">instructionStack</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">()</span>
+<span class="n">instructionPointer</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span>
+
+<span class="nf">while </span><span class="p">(</span><span class="n">instructionPointer</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="nf">length</span><span class="p">(</span><span class="n">program</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nf">switch </span><span class="p">(</span><span class="n">program</span><span class="p">[</span><span class="n">instructionPointer</span><span class="p">],</span>
+<span class="w">    </span><span class="s">&#39;&gt;&#39;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataPointer</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dataPointer</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">,</span>
+<span class="w">    </span><span class="s">&#39;&lt;&#39;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataPointer</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dataPointer</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">,</span>
+<span class="w">    </span><span class="s">&#39;+&#39;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataStack</span><span class="p">[</span><span class="n">dataPointer</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dataStack</span><span class="p">[</span><span class="n">dataPointer</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">,</span>
+<span class="w">    </span><span class="s">&#39;-&#39;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataStack</span><span class="p">[</span><span class="n">dataPointer</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dataStack</span><span class="p">[</span><span class="n">dataPointer</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">,</span>
+<span class="w">    </span><span class="s">&#39;.&#39;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cat</span><span class="p">(</span><span class="nf">rawToChar</span><span class="p">(</span><span class="nf">as.raw</span><span class="p">(</span><span class="n">dataStack</span><span class="p">[</span><span class="n">dataPointer</span><span class="p">]))),</span>
+<span class="w">    </span><span class="s">&#39;,&#39;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">c</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">readChar</span><span class="p">(</span><span class="n">con</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">file</span><span class="p">(</span><span class="s">&quot;stdin&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">nchars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<span class="w">      </span><span class="n">dataStack</span><span class="p">[</span><span class="n">dataPointer</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">c</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="s">&#39;[&#39;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">stack</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span>
+<span class="w">      </span><span class="n">end</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">instructionPointer</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span>
+<span class="w">      </span><span class="n">repeat</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nf">switch</span><span class="p">(</span><span class="n">program</span><span class="p">[</span><span class="n">end</span><span class="p">],</span>
+<span class="w">               </span><span class="s">&#39;[&#39;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stack</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">stack</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">,</span>
+<span class="w">               </span><span class="s">&#39;]&#39;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                 </span><span class="n">stack</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">stack</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span>
+<span class="w">                 </span><span class="nf">if</span><span class="p">(</span><span class="n">stack</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                   </span><span class="n">break</span>
+<span class="w">                 </span><span class="p">}</span>
+<span class="w">               </span><span class="p">}</span>
+<span class="w">               </span><span class="p">)</span>
+<span class="w">        </span><span class="n">end</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">end</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="nf">if</span><span class="p">(</span><span class="n">dataStack</span><span class="p">[</span><span class="n">dataPointer</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">instructionPointer</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">end</span>
+<span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="n">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">instructionStack</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">append</span><span class="p">(</span><span class="n">instructionStack</span><span class="p">,</span><span class="w"> </span><span class="n">instructionPointer</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="s">&#39;]&#39;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nf">if</span><span class="p">(</span><span class="n">dataStack</span><span class="p">[</span><span class="n">dataPointer</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">instructionPointer</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">instructionStack</span><span class="p">[</span><span class="nf">length</span><span class="p">(</span><span class="n">instructionStack</span><span class="p">)]</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="n">instructionStack</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">instructionStack</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="p">(</span><span class="nf">length</span><span class="p">(</span><span class="n">instructionStack</span><span class="p">)</span><span class="m">-1</span><span class="p">)]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">)</span>
+<span class="w">  </span><span class="n">instructionPointer</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">instructionPointer</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span>
+<span class="p">}</span>
+</pre></div>
+
+  </section>
+
+  <section>
+    <h2>Build and run</h2>
+    <p>These steps are linux only.</p>
+    <pre><code>
+$ Rscript bf.R $myProgram</code></pre>
+  </section>
+
+  
+
+  <section>
+    <h2>All implementations</h2>
+    <ul>
+      
+      <li><a href="/Brainfuck/d.html">d</a></li>
+      
+      <li><a href="/Brainfuck/freepascal.html">freepascal</a></li>
+      
+      <li><a href="/Brainfuck/go.html">go (Reference)</a></li>
+      
+      <li><a href="/Brainfuck/java.html">java</a></li>
+      
+      <li><a href="/Brainfuck/ocaml.html">ocaml</a></li>
+      
+      <li><a href="/Brainfuck/r.html">r</a></li>
+      
+      <li><a href="/Brainfuck/ruby.html">ruby</a></li>
+      
+      <li><a href="/Brainfuck/rust.html">rust</a></li>
+      
+      <li><a href="/Brainfuck/spark.html">spark</a></li>
+      
+      <li><a href="/Brainfuck/swift.html">swift</a></li>
+      
+      <li><a href="/Brainfuck/zig.html">zig</a></li>
+      
+    </ul>
+  </section>
+
+
+  <footer>
+    <p>
+      <a href="https://github.com/eatonphil/tinyprograms/blob/main/LICENSE.MD">MIT Licensed</a>
+    </p>
+  </footer>
+</article>
+</script>

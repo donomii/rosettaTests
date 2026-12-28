@@ -1,0 +1,10 @@
+source: main.go
+
+prepare:
+  - rm -f go.mod go.sum
+  - go mod init github.com/donomii/rosettaTests/tinyprograms/uuid
+  - go build
+run: ./uuid
+
+authors:
+  - eatonphil

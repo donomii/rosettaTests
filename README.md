@@ -1,0 +1,40 @@
+# Rosetta Tests
+
+Collections of small programs implemented in multiple languages, with shared
+tests for comparing their behavior.
+
+## Tiny Programs
+
+[`tinyprograms/`](tinyprograms/) is a complete source snapshot of
+[eatonphil/tinyprograms](https://github.com/eatonphil/tinyprograms), an MIT-licensed
+Rosetta-style project with implementations and tests for:
+
+- **Brainfuck**: an interpreter with a shared Hello World fixture.
+- **AA tree**: a balanced binary tree with general and worst-case fixtures.
+- **UUIDv4**: a generator checked by a Python test runner.
+- **SHA-256**: a hash implementation with an expected-output fixture.
+
+The snapshot includes 24 implementations across 11 languages. The original
+source, tests, documentation, attribution, and license are preserved.
+See [UPSTREAM.md](UPSTREAM.md) for provenance.
+
+## Run the Go implementations
+
+Requires Go, Python 3, and the Python `PyYAML` package (`import yaml`).
+
+```sh
+cd tinyprograms
+python3 scripts/test.py --language go
+```
+
+To run one task:
+
+```sh
+python3 scripts/test.py --language go --project Brainfuck
+```
+
+Omit `--language go` to run all implementations after installing their language
+toolchains. The imported workflow lists upstream's toolchain setup, but lives
+inside `tinyprograms/` and is not an active workflow for this repository.
+
+These are educational implementations; see the upstream README for limitations.

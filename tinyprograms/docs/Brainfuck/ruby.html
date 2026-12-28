@@ -1,0 +1,132 @@
+<meta charset="UTF-8">
+<link href="/style.css" rel="stylesheet" type="text/css" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Brainfuck in rubyTiny Programs: Rosetta code for implementations</title>
+
+<article>
+  
+  <a href="/">Tiny Programs</a>
+  <h1>Brainfuck in ruby</h1>
+  <a href="https://github.com/eatonphil/tinyprograms/blob/main/Brainfuck/ruby/main.rb">Source</a>
+  <div class="authors">
+    <img src="https://github.com/kddnewton.png" / >
+    <span>Contributed by <a href="https://github.com/kddnewton">kddnewton</a></span>
+  </div>
+
+  <section>
+    <h2>Implementation</h2>
+    <div class="description">
+      
+      <p>An implementation of the Brainfuck programming language.</p>
+<p>See <a href="https://en.wikipedia.org/wiki/Brainfuck">https://en.wikipedia.org/wiki/Brainfuck</a> for details.</p>
+
+      
+    </div>
+    <div class="highlight"><pre><span></span><span class="c1"># frozen_string_literal: true</span>
+
+<span class="k">module</span><span class="w"> </span><span class="nn">Bf</span>
+<span class="w">  </span><span class="k">def</span><span class="w"> </span><span class="nc">self</span><span class="o">.</span><span class="nf">run</span><span class="p">(</span><span class="n">prog</span><span class="p">)</span>
+<span class="w">    </span><span class="n">data_stack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">Hash</span><span class="o">.</span><span class="n">new</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">data_pointer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="w">    </span><span class="n">instruction_pointer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">    </span><span class="n">instruction_stack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[]</span>
+
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="n">instruction_pointer</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">prog</span><span class="o">.</span><span class="n">length</span>
+<span class="w">      </span><span class="k">case</span><span class="w"> </span><span class="n">prog</span><span class="o">[</span><span class="n">instruction_pointer</span><span class="o">]</span>
+<span class="w">      </span><span class="k">when</span><span class="w"> </span><span class="s2">&quot;&gt;&quot;</span>
+<span class="w">        </span><span class="n">data_pointer</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">when</span><span class="w"> </span><span class="s2">&quot;&lt;&quot;</span>
+<span class="w">        </span><span class="n">data_pointer</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">when</span><span class="w"> </span><span class="s2">&quot;+&quot;</span>
+<span class="w">        </span><span class="n">data_stack</span><span class="o">[</span><span class="n">data_pointer</span><span class="o">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">when</span><span class="w"> </span><span class="s2">&quot;-&quot;</span>
+<span class="w">        </span><span class="n">data_stack</span><span class="o">[</span><span class="n">data_pointer</span><span class="o">]</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">when</span><span class="w"> </span><span class="s2">&quot;.&quot;</span>
+<span class="w">        </span><span class="no">STDOUT</span><span class="o">.</span><span class="n">putc</span><span class="p">(</span><span class="n">data_stack</span><span class="o">[</span><span class="n">data_pointer</span><span class="o">].</span><span class="n">chr</span><span class="p">)</span>
+<span class="w">      </span><span class="k">when</span><span class="w"> </span><span class="s2">&quot;,&quot;</span>
+<span class="w">        </span><span class="n">data_stack</span><span class="o">[</span><span class="n">data_pointer</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">STDIN</span><span class="o">.</span><span class="n">getc</span><span class="o">.</span><span class="n">ord</span>
+<span class="w">      </span><span class="k">when</span><span class="w"> </span><span class="s2">&quot;[&quot;</span>
+<span class="w">        </span><span class="n">stack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">        </span><span class="n">ending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">instruction_pointer</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="n">stack</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">          </span><span class="k">case</span><span class="w"> </span><span class="n">prog</span><span class="o">[</span><span class="n">ending</span><span class="o">]</span>
+<span class="w">          </span><span class="k">when</span><span class="w"> </span><span class="s2">&quot;[&quot;</span>
+<span class="w">            </span><span class="n">stack</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">          </span><span class="k">when</span><span class="w"> </span><span class="s2">&quot;]&quot;</span>
+<span class="w">            </span><span class="n">stack</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">          </span><span class="k">end</span>
+
+<span class="w">          </span><span class="n">ending</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="w">  </span>
+<span class="w">        </span><span class="k">end</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">data_stack</span><span class="o">[</span><span class="n">data_pointer</span><span class="o">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">          </span><span class="n">instruction_pointer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ending</span>
+<span class="w">        </span><span class="k">else</span>
+<span class="w">          </span><span class="n">instruction_stack</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">instruction_pointer</span>
+<span class="w">        </span><span class="k">end</span>
+<span class="w">      </span><span class="k">when</span><span class="w"> </span><span class="s2">&quot;]&quot;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">data_stack</span><span class="o">[</span><span class="n">data_pointer</span><span class="o">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">          </span><span class="n">instruction_pointer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">instruction_stack</span><span class="o">.</span><span class="n">last</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">        </span><span class="k">end</span>
+<span class="w">        </span><span class="n">instruction_stack</span><span class="o">.</span><span class="n">pop</span>
+<span class="w">      </span><span class="k">end</span>
+
+<span class="w">      </span><span class="n">instruction_pointer</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="k">end</span>
+<span class="w">  </span><span class="k">end</span>
+<span class="k">end</span>
+
+<span class="no">Bf</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="no">ARGF</span><span class="o">.</span><span class="n">read</span><span class="p">)</span>
+</pre></div>
+
+  </section>
+
+  <section>
+    <h2>Build and run</h2>
+    <p>These steps are linux only.</p>
+    <pre><code>
+$ ruby main.rb $myProgram</code></pre>
+  </section>
+
+  
+
+  <section>
+    <h2>All implementations</h2>
+    <ul>
+      
+      <li><a href="/Brainfuck/d.html">d</a></li>
+      
+      <li><a href="/Brainfuck/freepascal.html">freepascal</a></li>
+      
+      <li><a href="/Brainfuck/go.html">go (Reference)</a></li>
+      
+      <li><a href="/Brainfuck/java.html">java</a></li>
+      
+      <li><a href="/Brainfuck/ocaml.html">ocaml</a></li>
+      
+      <li><a href="/Brainfuck/r.html">r</a></li>
+      
+      <li><a href="/Brainfuck/ruby.html">ruby</a></li>
+      
+      <li><a href="/Brainfuck/rust.html">rust</a></li>
+      
+      <li><a href="/Brainfuck/spark.html">spark</a></li>
+      
+      <li><a href="/Brainfuck/swift.html">swift</a></li>
+      
+      <li><a href="/Brainfuck/zig.html">zig</a></li>
+      
+    </ul>
+  </section>
+
+
+  <footer>
+    <p>
+      <a href="https://github.com/eatonphil/tinyprograms/blob/main/LICENSE.MD">MIT Licensed</a>
+    </p>
+  </footer>
+</article>
+</script>
