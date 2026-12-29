@@ -11,8 +11,8 @@ python3 scripts/test.py --project UUIDv4 --language python
 ```
 
 The existing MIT-licensed upstream `test_runner.py` checks 200 generated UUIDs
-for valid formatting, version, and variant bits. The shared runner requires
-PyYAML, as for the other examples.
+for valid formatting, version, and variant bits, and rejects duplicate values.
+The shared runner requires PyYAML, as for the other examples.
 
 This is an original MIT-licensed local addition to rosettaTests. No external
 code, reference material, or new dependency was imported. The shared validator

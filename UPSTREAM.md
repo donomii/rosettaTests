@@ -34,13 +34,20 @@
   subtraction, avoiding overflow panics in default builds (fixed on 2026-12-29).
   Its output instruction writes raw bytes instead of expanding bytes above 127
   into UTF-8, fixed on the same date.
-  The other 114 upstream files are unchanged.
+  `tinyprograms/UUIDv4/test_runner.py` rejects duplicate values across its 200
+  samples, preventing constant or repeating generators from passing validation
+  (fixed on 2026-12-29).
+  The other 113 upstream files are unchanged.
 - Local additions: `tinyprograms/RunLengthEncoding/` and `tinyprograms/BinarySearch/`
   contain original Go and Python examples, shared test fixtures, and documentation
   added on 2026-12-28.
   These additions are MIT-licensed and are not attributed to upstream.
 - `tinyprograms/scripts/test_runner_test.py` contains original MIT-licensed
   regression tests for the fixture runner, added on 2026-12-29.
+- `tinyprograms/UUIDv4/test_runner_test.py` contains original MIT-licensed
+  regression tests for constant, repeating, distinct, and wrong-version UUID
+  outputs, added on 2026-12-29. It uses only Python's standard library and
+  original test generators; no external material or dependency was imported.
 - `tinyprograms/Brainfuck/python/` contains an original MIT-licensed interpreter,
   unit tests, and documentation added on 2026-12-29. It reuses the existing
   upstream Hello World fixture through the shared runner; no new external

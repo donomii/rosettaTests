@@ -106,6 +106,10 @@ To check Rust Brainfuck byte arithmetic and raw output, run
 with `rustc` on PATH. Its cells wrap modulo 256 in default and optimized builds,
 and output preserves all 256 byte values.
 
+The shared UUIDv4 validator checks 200 samples and rejects duplicate values.
+Run its regression tests from the repository root with
+`python3 tinyprograms/UUIDv4/test_runner_test.py`.
+
 ## Test the fixture runner
 
 From the repository root, run `python3 tinyprograms/scripts/test_runner_test.py`.

@@ -5,9 +5,13 @@ import subprocess
 import sys
 from uuid import UUID
 
+seen = set()
 for r in range(200):
     out = subprocess.check_output(sys.argv[1], shell=True).decode().strip()
     # If not a valid UUID, this will throw
     got = UUID(out, version=4).hex
     if got != out.replace('-', ''):
         raise Exception('Got "{}", wanted "{}"'.format(got, out.replace('-', '')))
+    if got in seen:
+        raise Exception('Duplicate UUID: "{}"'.format(out))
+    seen.add(got)
