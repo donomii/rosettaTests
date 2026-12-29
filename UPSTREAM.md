@@ -25,6 +25,10 @@
   These additions are MIT-licensed and are not attributed to upstream.
 - `tinyprograms/scripts/test_runner_test.py` contains original MIT-licensed
   regression tests for the fixture runner, added on 2026-12-29.
+- `tinyprograms/Brainfuck/python/` contains an original MIT-licensed interpreter,
+  unit tests, and documentation added on 2026-12-29. It reuses the existing
+  upstream Hello World fixture through the shared runner; no new external
+  materials or dependencies were imported.
 
 The upstream README explicitly describes the collection as similar to Rosetta
 Code, with tests for the implementations. Its shared fixtures and language-specific

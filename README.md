@@ -27,7 +27,9 @@ See [UPSTREAM.md](UPSTREAM.md) for provenance.
   that return the first matching index, with shared fixtures for duplicates,
   missing values, empty lists, boundaries, and signed 64-bit integers.
 
-The collection now has 28 implementations across 12 languages.
+The existing Brainfuck example also has a local
+[Python implementation](tinyprograms/Brainfuck/python/) with focused interpreter
+tests. The collection now has 29 implementations across 12 languages.
 
 Run the local examples in both languages:
 
