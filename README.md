@@ -42,12 +42,15 @@ See [UPSTREAM.md](UPSTREAM.md) for provenance.
 - **[Merge sorted lists](tinyprograms/MergeSortedLists/)**: Go, Python, and Rust
   implementations preserving duplicates, with shared empty-list and integer-limit
   fixtures.
+- **[Longest increasing subsequence](tinyprograms/LongestIncreasingSubsequence/)**:
+  Go, Python, and Rust implementations with shared cases for duplicates, skipped
+  values, decreasing input, and integer limits.
 
 The existing Brainfuck example also has a local
 [Python implementation](tinyprograms/Brainfuck/python/) with focused interpreter
 tests, and the UUIDv4 example has a local
 [Python generator](tinyprograms/UUIDv4/python/) using the shared UUID validator.
-The collection now has 51 implementations across 12 languages.
+The collection now has 54 implementations across 12 languages.
 
 Run the local examples in all three languages:
 
@@ -61,6 +64,7 @@ python3 scripts/test.py --project LongestCommonPrefix
 python3 scripts/test.py --project EditDistance
 python3 scripts/test.py --project Palindrome
 python3 scripts/test.py --project MergeSortedLists
+python3 scripts/test.py --project LongestIncreasingSubsequence
 ```
 
 ## Run the Rust implementations

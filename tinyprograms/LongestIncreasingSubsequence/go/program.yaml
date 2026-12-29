@@ -1,0 +1,6 @@
+source: main.go
+prepare:
+  - go build -o longest-increasing-subsequence main.go
+run: ./longest-increasing-subsequence {PROGRAM}
+authors:
+  - donomii
