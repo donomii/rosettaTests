@@ -50,7 +50,9 @@ The existing Brainfuck example also has a local
 [Python implementation](tinyprograms/Brainfuck/python/) with focused interpreter
 tests, and the UUIDv4 example has a local
 [Python generator](tinyprograms/UUIDv4/python/) using the shared UUID validator.
-The collection now has 54 implementations across 12 languages.
+SHA-256 also has a local [Python implementation](tinyprograms/SHA256/python/)
+that reads files in chunks using the standard library.
+The collection now has 55 implementations across 12 languages.
 
 Run the local examples in all three languages:
 

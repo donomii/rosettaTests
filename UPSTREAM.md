@@ -114,6 +114,13 @@
   2026-12-29. Integer parsing follows the local InsertionSort example. No external
   code, reference material, or new dependency was imported.
 
+- `tinyprograms/SHA256/python/` contains an original MIT-licensed standard-library
+  implementation and documentation added on 2026-12-29. It reads files in 64 KiB
+  chunks and reuses the existing 12 shared fixtures, including the imported
+  MIT-licensed alphabet fixture by Phil Eaton at upstream revision
+  `140012e86a76a20637cd6a0553d259abf31ac99f`. No external code, reference material,
+  or new dependency was imported.
+
 The upstream README explicitly describes the collection as similar to Rosetta
 Code, with tests for the implementations. Its shared fixtures and language-specific
 `program.yaml` build/run instructions make it suitable as a Rosetta test corpus.
