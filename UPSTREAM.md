@@ -36,6 +36,8 @@
   into UTF-8, fixed on the same date.
   It also resumes immediately after a skipped loop, fixing an off-by-one jump
   on 2026-12-29.
+  End of input sets the current cell to zero instead of panicking, matching
+  the local Go and Python behavior (fixed on 2026-12-30).
   `tinyprograms/UUIDv4/test_runner.py` rejects duplicate values across its 200
   samples, preventing constant or repeating generators from passing validation
   (fixed on 2026-12-29).
@@ -61,9 +63,10 @@
 - `tinyprograms/Brainfuck/rust/test_main.py` contains original MIT-licensed
   interpreter regression tests added on 2026-12-29 for increment/decrement
   wrapping, skipped and nested loops, loop termination after wrapping to zero,
-  and raw output covering
-  all 256 byte values. It uses only the
-  existing toolchain, Python standard library, and original test programs.
+  and raw output covering all 256 byte values. EOF regression cases were added
+  on 2026-12-30 for empty input, repeated reads, clearing cells, and loop
+  termination. It uses only the existing toolchain, Python standard library,
+  and original test programs.
 - `tinyprograms/BalancedBrackets/` contains original MIT-licensed Go and Python
   examples, shared fixtures, and documentation added on 2026-12-29. No external
   materials or new dependencies were imported.

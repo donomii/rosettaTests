@@ -38,9 +38,13 @@ fn main() {
                     .expect("Could not write to stdout");
             }
             ',' => {
-                io::stdin()
-                    .read_exact(&mut stdin_buf)
-                    .expect("Could not read from stdin");
+                match io::stdin().read_exact(&mut stdin_buf) {
+                    Ok(()) => {}
+                    Err(error) if error.kind() == io::ErrorKind::UnexpectedEof => {
+                        stdin_buf[0] = 0;
+                    }
+                    Err(error) => panic!("Could not read from stdin: {}", error),
+                }
                 data_stack[data_pointer] = stdin_buf[0];
             }
             '[' => {

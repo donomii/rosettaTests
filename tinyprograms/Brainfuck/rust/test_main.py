@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Black-box regression tests for Rust Brainfuck arithmetic, output, and loops."""
+"""Black-box regression tests for Rust Brainfuck arithmetic, byte I/O, and loops."""
 
 from pathlib import Path
 import subprocess
@@ -65,6 +65,18 @@ class InterpreterTests(unittest.TestCase):
         for name, program, expected in cases:
             with self.subTest(name=name):
                 self.assert_output(program, expected)
+
+    def test_end_of_input(self):
+        cases = [
+            ("empty_input", ",.", b"", b"\x00"),
+            ("eof_clears_nonzero_cell", "+,.", b"", b"\x00"),
+            ("repeated_eof_reads", ",.,.,.", b"A", b"A\x00\x00"),
+            ("high_byte_then_eof", ",.,.", b"\x80", b"\x80\x00"),
+            ("eof_terminates_input_loop", ",[.,]", b"hello", b"hello"),
+        ]
+        for name, program, input_bytes, expected in cases:
+            with self.subTest(name=name):
+                self.assert_output(program, expected, input_bytes)
 
 
 if __name__ == "__main__":

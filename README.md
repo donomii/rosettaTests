@@ -107,10 +107,11 @@ These are educational implementations; see the upstream README for limitations.
 
 To check Go Brainfuck loops and byte input/output, run
 `go test main.go main_test.go` from `tinyprograms/Brainfuck/go/`.
-To check Rust Brainfuck loops, byte arithmetic, and raw output, run
+To check Rust Brainfuck loops, byte arithmetic, and byte input/output, run
 `python3 tinyprograms/Brainfuck/rust/test_main.py` from the repository root
 with `rustc` on PATH. Its cells wrap modulo 256 in default and optimized builds,
-and output preserves all 256 byte values.
+and output preserves all 256 byte values. End of input sets the current cell to
+zero, matching the Go and Python examples.
 
 The shared UUIDv4 validator checks 200 samples and rejects duplicate values.
 Run its regression tests from the repository root with
