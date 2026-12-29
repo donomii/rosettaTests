@@ -6,25 +6,33 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 )
 
-func TestLoopControl(t *testing.T) {
+func TestInterpreter(t *testing.T) {
 	directory := t.TempDir()
 	binary := filepath.Join(directory, "brainfuck")
 	if output, err := exec.Command("go", "build", "-o", binary, "main.go").CombinedOutput(); err != nil {
 		t.Fatalf("build interpreter: %v\n%s", err, output)
 	}
 
+	allBytes := make([]byte, 256)
+	for i := range allBytes {
+		allBytes[i] = byte(i)
+	}
 	cases := []struct {
-		name, program, expected string
+		name, program, input, expected string
 	}{
-		{"zero_loop_followed_by_increment", "[]+.", "\x01"},
-		{"nested_zero_loop", "[[+]]+.", "\x01"},
-		{"zero_loop_inside_running_loop", "+[>[-]<-]", ""},
-		{"nonzero_loop", "+++[-]+.", "\x01"},
-		{"zero_loop_at_end", "[]", ""},
+		{"zero_loop_followed_by_increment", "[]+.", "", "\x01"},
+		{"nested_zero_loop", "[[+]]+.", "", "\x01"},
+		{"zero_loop_inside_running_loop", "+[>[-]<-]", "", ""},
+		{"nonzero_loop", "+++[-]+.", "", "\x01"},
+		{"zero_loop_at_end", "[]", "", ""},
+		{"byte_wrapping", "-.+.", "", "\xff\x00"},
+		{"high_byte_input_and_eof", ",.,.,.", "\x80\xff", "\x80\xff\x00"},
+		{"all_byte_values", strings.Repeat(",.", 256), string(allBytes), string(allBytes)},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -34,7 +42,9 @@ func TestLoopControl(t *testing.T) {
 			}
 			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 			defer cancel()
-			output, err := exec.CommandContext(ctx, binary, path).CombinedOutput()
+			command := exec.CommandContext(ctx, binary, path)
+			command.Stdin = strings.NewReader(tc.input)
+			output, err := command.CombinedOutput()
 			if err != nil {
 				t.Fatalf("run interpreter: %v\n%s", err, output)
 			}

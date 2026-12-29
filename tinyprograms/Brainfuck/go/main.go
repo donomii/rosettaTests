@@ -2,7 +2,6 @@ package main
 
 import (
 	"bufio"
-	"fmt"
 	"io"
 	"os"
 )
@@ -29,7 +28,9 @@ func main() {
 		case '-':
 			dataStack[dataPointer]--
 		case '.':
-			fmt.Printf("%s", string(dataStack[dataPointer]))
+			if _, err := os.Stdout.Write(dataStack[dataPointer : dataPointer+1]); err != nil {
+				panic(err)
+			}
 		case ',':
 			c, err := stdin.ReadByte()
 			if err != nil && err != io.EOF {

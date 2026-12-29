@@ -22,6 +22,8 @@
   a preparation failure, preventing stale executables from masking build errors.
   `tinyprograms/Brainfuck/go/main.go` resumes at the instruction immediately
   after a skipped loop, fixing an off-by-one jump on 2026-12-29.
+  Its output instruction also writes raw bytes instead of expanding values
+  above 127 into UTF-8, fixed on the same date.
   The other 115 upstream files are unchanged.
 - Local additions: `tinyprograms/RunLengthEncoding/` and `tinyprograms/BinarySearch/`
   contain original Go and Python examples, shared test fixtures, and documentation
@@ -34,7 +36,8 @@
   upstream Hello World fixture through the shared runner; no new external
   materials or dependencies were imported.
 - `tinyprograms/Brainfuck/go/main_test.go` contains original MIT-licensed loop
-  regression tests added on 2026-12-29. The fix uses only the already imported
+  and byte-I/O regression tests added on 2026-12-29, including all 256 byte values.
+  The fixes use only the already imported
   MIT-licensed source and original test programs.
 - `tinyprograms/BalancedBrackets/` contains original MIT-licensed Go and Python
   examples, shared fixtures, and documentation added on 2026-12-29. No external
