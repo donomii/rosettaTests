@@ -74,6 +74,10 @@
   implementations, shared edge-case fixtures, and documentation added on
   2026-12-29. No external code, reference material, or new dependency was imported.
 
+- `tinyprograms/Palindrome/` contains original MIT-licensed Go, Python, and Rust
+  implementations, shared fixtures, and documentation added on 2026-12-29.
+  No external code, reference material, or new dependency was imported.
+
 The upstream README explicitly describes the collection as similar to Rosetta
 Code, with tests for the implementations. Its shared fixtures and language-specific
 `program.yaml` build/run instructions make it suitable as a Rosetta test corpus.

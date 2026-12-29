@@ -1,0 +1,6 @@
+source: main.go
+prepare:
+  - go build -o palindrome main.go
+run: ./palindrome {PROGRAM}
+authors:
+  - donomii

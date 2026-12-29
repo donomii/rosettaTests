@@ -37,10 +37,12 @@ See [UPSTREAM.md](UPSTREAM.md) for provenance.
 - **[Edit distance](tinyprograms/EditDistance/)**: Go, Python, and Rust
   implementations counting insertions, deletions, and substitutions, with shared
   empty-string and Unicode fixtures.
+- **[Palindrome](tinyprograms/Palindrome/)**: Go, Python, and Rust checkers that
+  preserve every code point, with shared Unicode, whitespace, and empty cases.
 
 The existing Brainfuck example also has a local
 [Python implementation](tinyprograms/Brainfuck/python/) with focused interpreter
-tests. The collection now has 44 implementations across 12 languages.
+tests. The collection now has 47 implementations across 12 languages.
 
 Run the local examples in all three languages:
 
@@ -52,6 +54,7 @@ python3 scripts/test.py --project BalancedBrackets
 python3 scripts/test.py --project InsertionSort
 python3 scripts/test.py --project LongestCommonPrefix
 python3 scripts/test.py --project EditDistance
+python3 scripts/test.py --project Palindrome
 ```
 
 ## Run the Rust implementations
