@@ -34,10 +34,13 @@ See [UPSTREAM.md](UPSTREAM.md) for provenance.
 - **[Longest common prefix](tinyprograms/LongestCommonPrefix/)**: Go, Python, and Rust
   implementations comparing lines by Unicode code point, with shared empty-line,
   whitespace, and multibyte-character cases.
+- **[Edit distance](tinyprograms/EditDistance/)**: Go, Python, and Rust
+  implementations counting insertions, deletions, and substitutions, with shared
+  empty-string and Unicode fixtures.
 
 The existing Brainfuck example also has a local
 [Python implementation](tinyprograms/Brainfuck/python/) with focused interpreter
-tests. The collection now has 41 implementations across 12 languages.
+tests. The collection now has 44 implementations across 12 languages.
 
 Run the local examples in all three languages:
 
@@ -48,6 +51,7 @@ python3 scripts/test.py --project BinarySearch
 python3 scripts/test.py --project BalancedBrackets
 python3 scripts/test.py --project InsertionSort
 python3 scripts/test.py --project LongestCommonPrefix
+python3 scripts/test.py --project EditDistance
 ```
 
 ## Run the Rust implementations
