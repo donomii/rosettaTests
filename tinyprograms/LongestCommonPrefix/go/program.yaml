@@ -1,0 +1,6 @@
+source: main.go
+prepare:
+  - go build -o longest-common-prefix main.go
+run: ./longest-common-prefix {PROGRAM}
+authors:
+  - donomii

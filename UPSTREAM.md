@@ -47,6 +47,10 @@
   parsing follows the local BinarySearch example. No external code or new
   dependencies were imported.
 
+- `tinyprograms/LongestCommonPrefix/` contains original MIT-licensed Go and Python
+  examples, shared fixtures, and documentation added on 2026-12-29. No external
+  code, reference materials, or new dependencies were imported.
+
 The upstream README explicitly describes the collection as similar to Rosetta
 Code, with tests for the implementations. Its shared fixtures and language-specific
 `program.yaml` build/run instructions make it suitable as a Rosetta test corpus.

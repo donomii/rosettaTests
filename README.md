@@ -31,10 +31,13 @@ See [UPSTREAM.md](UPSTREAM.md) for provenance.
   mismatch fixtures.
 - **[Insertion sort](tinyprograms/InsertionSort/)**: Go and Python implementations
   with shared cases for duplicates, reverse order, empty input, and integer limits.
+- **[Longest common prefix](tinyprograms/LongestCommonPrefix/)**: Go and Python
+  implementations comparing lines by Unicode code point, with shared empty-line,
+  whitespace, and multibyte-character cases.
 
 The existing Brainfuck example also has a local
 [Python implementation](tinyprograms/Brainfuck/python/) with focused interpreter
-tests. The collection now has 33 implementations across 12 languages.
+tests. The collection now has 35 implementations across 12 languages.
 
 Run the local examples in both languages:
 
@@ -44,6 +47,7 @@ python3 scripts/test.py --project RunLengthEncoding
 python3 scripts/test.py --project BinarySearch
 python3 scripts/test.py --project BalancedBrackets
 python3 scripts/test.py --project InsertionSort
+python3 scripts/test.py --project LongestCommonPrefix
 ```
 
 ## Run the Go implementations
