@@ -21,8 +21,11 @@
   It also fails the suite and skips an implementation's remaining steps after
   a preparation failure, preventing stale executables from masking build errors.
   It rejects project or language selections that match no implementations,
-  preventing empty selections from reporting success. The fix and regression
-  tests are original MIT-licensed local work; no external material was imported.
+  preventing empty selections from reporting success. It also rejects selected
+  implementations without shared input fixtures or a custom test runner,
+  including directories containing only expected-output files. The fixes and
+  regression tests are original MIT-licensed local work; no external material
+  was imported.
   `tinyprograms/Brainfuck/go/main.go` resumes at the instruction immediately
   after a skipped loop, fixing an off-by-one jump on 2026-12-29.
   Its output instruction also writes raw bytes instead of expanding values

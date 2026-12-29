@@ -85,6 +85,7 @@ for project in subdirs(REPO_ROOT):
             if preparation_failed:
                 continue
 
+            tests_found = 0
             if os.path.exists(project + "/_tests"):
                 for test in os.listdir(project + "/_tests"):
                     if test.endswith('.stdout'):
@@ -92,14 +93,20 @@ for project in subdirs(REPO_ROOT):
 
                     print("Running {} for {}".format(test, l_name))
 
+                    tests_found += 1
                     run_test_file(project, test)
             elif os.path.exists(project + "/test_runner.py"):
+                tests_found += 1
                 print("Running {}/test_runner.py for {}".format(project, l_name))
                 res = subprocess.run(os.path.abspath(project) + "/test_runner.py '" + program["run"]+"'", shell=True, cwd=language, capture_output=True)
                 if res.returncode != 0:
                     print(res.stdout.decode())
                     print(res.stderr.decode())
                     failed = True
+
+            if tests_found == 0:
+                print("No tests found for {}/{}.".format(p_name, l_name))
+                failed = True
 
 
 if matched_implementations == 0:

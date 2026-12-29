@@ -13,7 +13,7 @@ import yaml
 
 
 class FixtureRunnerTests(unittest.TestCase):
-    def run_fixture(self, source, expected, prepare=(), arguments=()):
+    def run_fixture(self, source, expected, prepare=(), arguments=(), fixture_layout="normal"):
         scripts = Path(__file__).resolve().parent
         with tempfile.TemporaryDirectory(prefix="runner-test-", dir=scripts) as directory:
             root = Path(directory)
@@ -21,7 +21,8 @@ class FixtureRunnerTests(unittest.TestCase):
             language = project / "python"
             fixtures = project / "_tests"
             language.mkdir(parents=True)
-            fixtures.mkdir()
+            if fixture_layout != "missing":
+                fixtures.mkdir()
             (language / "main.py").write_text(source, encoding="utf-8")
             (language / "program.yaml").write_text(
                 yaml.safe_dump({
@@ -30,8 +31,10 @@ class FixtureRunnerTests(unittest.TestCase):
                 }),
                 encoding="utf-8",
             )
-            (fixtures / "case.txt").write_text("", encoding="utf-8")
-            (fixtures / "case.txt.stdout").write_text(expected, encoding="utf-8")
+            if fixture_layout == "normal":
+                (fixtures / "case.txt").write_text("", encoding="utf-8")
+            if fixture_layout in ("normal", "orphaned"):
+                (fixtures / "case.txt.stdout").write_text(expected, encoding="utf-8")
             return subprocess.run(
                 [sys.executable, str(scripts / "test.py"), *arguments],
                 cwd=root,
@@ -49,6 +52,23 @@ class FixtureRunnerTests(unittest.TestCase):
         result = self.run_fixture("pass\n", "")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("All tests succeeded.", result.stdout)
+
+    def test_missing_test_definition_fails(self):
+        result = self.run_fixture("print('hello')\n", "hello\n", fixture_layout="missing")
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("No tests found for Example/python.", result.stdout)
+        self.assertIn("Tests failed.", result.stdout)
+
+    def test_empty_fixture_directory_fails(self):
+        result = self.run_fixture("print('hello')\n", "hello\n", fixture_layout="empty")
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("No tests found for Example/python.", result.stdout)
+
+    def test_expected_output_without_input_does_not_count_as_a_test(self):
+        result = self.run_fixture("print('hello')\n", "hello\n", fixture_layout="orphaned")
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("No tests found for Example/python.", result.stdout)
+        self.assertNotIn("All tests succeeded.", result.stdout)
 
     def test_matching_output_passes(self):
         result = self.run_fixture("print('hello')\n", "hello\n")

@@ -101,3 +101,5 @@ matching, including fixtures that expect empty output. Failed preparation stops
 that implementation's remaining steps and fails the suite. Filters that match
 no implementations also fail, so misspelled project or language names cannot
 report a successful run. Project and language filters remain case-insensitive.
+Each selected implementation must also have at least one shared input fixture
+or a custom test runner; missing or empty test sets fail the suite.
