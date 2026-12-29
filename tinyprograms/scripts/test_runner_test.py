@@ -13,7 +13,7 @@ import yaml
 
 
 class FixtureRunnerTests(unittest.TestCase):
-    def run_fixture(self, source, expected, prepare=()):
+    def run_fixture(self, source, expected, prepare=(), arguments=()):
         scripts = Path(__file__).resolve().parent
         with tempfile.TemporaryDirectory(prefix="runner-test-", dir=scripts) as directory:
             root = Path(directory)
@@ -33,7 +33,7 @@ class FixtureRunnerTests(unittest.TestCase):
             (fixtures / "case.txt").write_text("", encoding="utf-8")
             (fixtures / "case.txt.stdout").write_text(expected, encoding="utf-8")
             return subprocess.run(
-                [sys.executable, str(scripts / "test.py")],
+                [sys.executable, str(scripts / "test.py"), *arguments],
                 cwd=root,
                 capture_output=True,
                 text=True,
@@ -58,6 +58,31 @@ class FixtureRunnerTests(unittest.TestCase):
         result = self.run_fixture("print('wrong')\n", "hello\n")
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertIn("Tests failed.", result.stdout)
+
+    def test_unknown_project_fails(self):
+        result = self.run_fixture("print('hello')\n", "hello\n",
+                                  arguments=["--project", "Missing"])
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("No implementations matched", result.stdout)
+        self.assertNotIn("All tests succeeded.", result.stdout)
+
+    def test_unknown_language_fails(self):
+        result = self.run_fixture("print('hello')\n", "hello\n",
+                                  arguments=["--language", "Missing"])
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("No implementations matched", result.stdout)
+
+    def test_project_without_requested_language_fails(self):
+        result = self.run_fixture("print('hello')\n", "hello\n",
+                                  arguments=["--project", "Example", "--language", "go"])
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("No implementations matched", result.stdout)
+
+    def test_valid_filters_are_case_insensitive(self):
+        result = self.run_fixture("print('hello')\n", "hello\n",
+                                  arguments=["-p", "eXAMPLE", "-l", "PYTHON"])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Running case.txt for python", result.stdout)
 
     def test_failed_prepare_stops_later_steps_and_existing_program(self):
         python = shlex.quote(sys.executable)

@@ -94,4 +94,6 @@ To check Go Brainfuck loops and byte input/output, run
 From the repository root, run `python3 tinyprograms/scripts/test_runner_test.py`.
 These regression tests check preparation failures, exit failures, and output
 matching, including fixtures that expect empty output. Failed preparation stops
-that implementation's remaining steps and fails the suite.
+that implementation's remaining steps and fails the suite. Filters that match
+no implementations also fail, so misspelled project or language names cannot
+report a successful run. Project and language filters remain case-insensitive.

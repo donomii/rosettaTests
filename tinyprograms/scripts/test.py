@@ -13,6 +13,7 @@ NON_PROJECT_DIRS = [REPO_ROOT + r for r in [
 ]]
 
 failed = False
+matched_implementations = 0
 
 def subdirs(path):
     for f in os.scandir(path):
@@ -67,6 +68,7 @@ for project in subdirs(REPO_ROOT):
         if not os.path.exists(language + "/program.yaml"):
             continue
 
+        matched_implementations += 1
         with open(language + "/program.yaml") as f:
             program = yaml.load(f, Loader=yaml.Loader)
 
@@ -99,6 +101,10 @@ for project in subdirs(REPO_ROOT):
                     print(res.stderr.decode())
                     failed = True
 
+
+if matched_implementations == 0:
+    print("No implementations matched the requested project and language filters.")
+    failed = True
 
 if failed:
     print("Tests failed.")
