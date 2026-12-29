@@ -26,10 +26,13 @@ See [UPSTREAM.md](UPSTREAM.md) for provenance.
 - **[Binary search](tinyprograms/BinarySearch/)**: Go and Python implementations
   that return the first matching index, with shared fixtures for duplicates,
   missing values, empty lists, boundaries, and signed 64-bit integers.
+- **[Balanced brackets](tinyprograms/BalancedBrackets/)**: Go and Python stack-based
+  checkers for parentheses, square brackets, and braces, with shared nesting and
+  mismatch fixtures.
 
 The existing Brainfuck example also has a local
 [Python implementation](tinyprograms/Brainfuck/python/) with focused interpreter
-tests. The collection now has 29 implementations across 12 languages.
+tests. The collection now has 31 implementations across 12 languages.
 
 Run the local examples in both languages:
 
@@ -37,6 +40,7 @@ Run the local examples in both languages:
 cd tinyprograms
 python3 scripts/test.py --project RunLengthEncoding
 python3 scripts/test.py --project BinarySearch
+python3 scripts/test.py --project BalancedBrackets
 ```
 
 ## Run the Go implementations

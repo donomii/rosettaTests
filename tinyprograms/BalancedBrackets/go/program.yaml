@@ -1,0 +1,6 @@
+source: main.go
+prepare:
+  - go build -o balanced-brackets main.go
+run: ./balanced-brackets {PROGRAM}
+authors:
+  - donomii

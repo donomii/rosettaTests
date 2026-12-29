@@ -34,6 +34,9 @@
 - `tinyprograms/Brainfuck/go/main_test.go` contains original MIT-licensed loop
   regression tests added on 2026-12-29. The fix uses only the already imported
   MIT-licensed source and original test programs.
+- `tinyprograms/BalancedBrackets/` contains original MIT-licensed Go and Python
+  examples, shared fixtures, and documentation added on 2026-12-29. No external
+  materials or new dependencies were imported.
 
 The upstream README explicitly describes the collection as similar to Rosetta
 Code, with tests for the implementations. Its shared fixtures and language-specific
