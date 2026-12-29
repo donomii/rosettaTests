@@ -18,6 +18,8 @@
   `uuid`, avoiding an ambiguous import with `/usr/lib/go/src/uuid` in the local
   Go toolchain. `tinyprograms/scripts/test.py` now marks execution errors as test
   failures even when the fixture expects empty output (fixed on 2026-12-29).
+  It also fails the suite and skips an implementation's remaining steps after
+  a preparation failure, preventing stale executables from masking build errors.
   `tinyprograms/Brainfuck/go/main.go` resumes at the instruction immediately
   after a skipped loop, fixing an off-by-one jump on 2026-12-29.
   The other 115 upstream files are unchanged.

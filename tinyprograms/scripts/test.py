@@ -70,11 +70,18 @@ for project in subdirs(REPO_ROOT):
         with open(language + "/program.yaml") as f:
             program = yaml.load(f, Loader=yaml.Loader)
 
+            preparation_failed = False
             for step in program.get('prepare', []):
                 res = subprocess.run(step, shell=True, cwd=language, capture_output=True)
                 if res.returncode != 0:
                     print(res.stdout.decode())
                     print(res.stderr.decode())
+                    failed = True
+                    preparation_failed = True
+                    break
+
+            if preparation_failed:
+                continue
 
             if os.path.exists(project + "/_tests"):
                 for test in os.listdir(project + "/_tests"):

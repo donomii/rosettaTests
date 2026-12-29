@@ -70,5 +70,6 @@ To check Go Brainfuck loop behavior, run `go test main.go main_test.go` from
 ## Test the fixture runner
 
 From the repository root, run `python3 tinyprograms/scripts/test_runner_test.py`.
-These regression tests check exit failures and output matching, including fixtures
-that expect empty output.
+These regression tests check preparation failures, exit failures, and output
+matching, including fixtures that expect empty output. Failed preparation stops
+that implementation's remaining steps and fails the suite.

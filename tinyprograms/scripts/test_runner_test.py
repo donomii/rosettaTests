@@ -13,7 +13,7 @@ import yaml
 
 
 class FixtureRunnerTests(unittest.TestCase):
-    def run_fixture(self, source, expected):
+    def run_fixture(self, source, expected, prepare=()):
         scripts = Path(__file__).resolve().parent
         with tempfile.TemporaryDirectory(prefix="runner-test-", dir=scripts) as directory:
             root = Path(directory)
@@ -24,7 +24,10 @@ class FixtureRunnerTests(unittest.TestCase):
             fixtures.mkdir()
             (language / "main.py").write_text(source, encoding="utf-8")
             (language / "program.yaml").write_text(
-                yaml.safe_dump({"run": f"{shlex.quote(sys.executable)} main.py {{PROGRAM}}"}),
+                yaml.safe_dump({
+                    "prepare": list(prepare),
+                    "run": f"{shlex.quote(sys.executable)} main.py {{PROGRAM}}",
+                }),
                 encoding="utf-8",
             )
             (fixtures / "case.txt").write_text("", encoding="utf-8")
@@ -55,6 +58,30 @@ class FixtureRunnerTests(unittest.TestCase):
         result = self.run_fixture("print('wrong')\n", "hello\n")
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertIn("Tests failed.", result.stdout)
+
+    def test_failed_prepare_stops_later_steps_and_existing_program(self):
+        python = shlex.quote(sys.executable)
+        fail = "import sys; print('prepare failed'); sys.exit(7)"
+        later = "import sys; print('later prepare ran'); sys.exit(9)"
+        result = self.run_fixture("print('hello')\n", "hello\n", prepare=[
+            f"{python} -c {shlex.quote(fail)}",
+            f"{python} -c {shlex.quote(later)}",
+        ])
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("prepare failed", result.stdout)
+        self.assertIn("Tests failed.", result.stdout)
+        self.assertNotIn("later prepare ran", result.stdout)
+        self.assertNotIn("Running case.txt", result.stdout)
+
+    def test_successful_prepare_runs_before_program(self):
+        python = shlex.quote(sys.executable)
+        prepare = "from pathlib import Path; Path('ready').write_text('hello')"
+        result = self.run_fixture(
+            "from pathlib import Path\nprint(Path('ready').read_text())\n",
+            "hello\n",
+            prepare=[f"{python} -c {shlex.quote(prepare)}"],
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
 if __name__ == "__main__":
