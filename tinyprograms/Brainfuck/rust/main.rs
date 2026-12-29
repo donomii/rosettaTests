@@ -61,7 +61,8 @@ fn main() {
                 }
 
                 if data_stack[data_pointer] == 0 {
-                    instr_pointer = end;
+                    // The loop increment advances past the closing bracket.
+                    instr_pointer = end - 1;
                 } else {
                     instr_stack.push(instr_pointer);
                 }
