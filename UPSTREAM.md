@@ -92,6 +92,13 @@
   Integer parsing follows the local InsertionSort example. No external code,
   reference material, or new dependency was imported.
 
+- `tinyprograms/UUIDv4/python/` contains an original MIT-licensed generator and
+  documentation added on 2026-12-29. It uses Python's existing standard-library
+  `uuid.uuid4` and the already imported MIT-licensed
+  [shared validator](https://github.com/eatonphil/tinyprograms/blob/140012e86a76a20637cd6a0553d259abf31ac99f/UUIDv4/test_runner.py),
+  revision `140012e86a76a20637cd6a0553d259abf31ac99f`, copyright 2023 Phil Eaton.
+  No external code, reference material, or new dependency was imported.
+
 The upstream README explicitly describes the collection as similar to Rosetta
 Code, with tests for the implementations. Its shared fixtures and language-specific
 `program.yaml` build/run instructions make it suitable as a Rosetta test corpus.

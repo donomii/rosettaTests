@@ -45,7 +45,9 @@ See [UPSTREAM.md](UPSTREAM.md) for provenance.
 
 The existing Brainfuck example also has a local
 [Python implementation](tinyprograms/Brainfuck/python/) with focused interpreter
-tests. The collection now has 50 implementations across 12 languages.
+tests, and the UUIDv4 example has a local
+[Python generator](tinyprograms/UUIDv4/python/) using the shared UUID validator.
+The collection now has 51 implementations across 12 languages.
 
 Run the local examples in all three languages:
 
