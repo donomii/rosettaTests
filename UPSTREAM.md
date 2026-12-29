@@ -124,6 +124,11 @@
   `140012e86a76a20637cd6a0553d259abf31ac99f`. No external code, reference material,
   or new dependency was imported.
 
+- `tinyprograms/Anagram/` contains original MIT-licensed Go, Python, and Rust
+  implementations, shared fixtures, and documentation added on 2026-12-30.
+  Line-input conventions follow the local EditDistance example. No external
+  code, reference material, or new dependency was imported.
+
 The upstream README explicitly describes the collection as similar to Rosetta
 Code, with tests for the implementations. Its shared fixtures and language-specific
 `program.yaml` build/run instructions make it suitable as a Rosetta test corpus.

@@ -45,6 +45,8 @@ See [UPSTREAM.md](UPSTREAM.md) for provenance.
 - **[Longest increasing subsequence](tinyprograms/LongestIncreasingSubsequence/)**:
   Go, Python, and Rust implementations with shared cases for duplicates, skipped
   values, decreasing input, and integer limits.
+- **[Anagram](tinyprograms/Anagram/)**: Go, Python, and Rust character-count
+  checkers with shared empty-string, repeated-character, and Unicode fixtures.
 
 The existing Brainfuck example also has a local
 [Python implementation](tinyprograms/Brainfuck/python/) with focused interpreter
@@ -52,7 +54,7 @@ tests, and the UUIDv4 example has a local
 [Python generator](tinyprograms/UUIDv4/python/) using the shared UUID validator.
 SHA-256 also has a local [Python implementation](tinyprograms/SHA256/python/)
 that reads files in chunks using the standard library.
-The collection now has 55 implementations across 12 languages.
+The collection now has 58 implementations across 12 languages.
 
 Run the local examples in all three languages:
 
@@ -67,6 +69,7 @@ python3 scripts/test.py --project EditDistance
 python3 scripts/test.py --project Palindrome
 python3 scripts/test.py --project MergeSortedLists
 python3 scripts/test.py --project LongestIncreasingSubsequence
+python3 scripts/test.py --project Anagram
 ```
 
 ## Run the Rust implementations

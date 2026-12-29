@@ -1,0 +1,6 @@
+source: main.go
+prepare:
+  - go build -o anagram main.go
+run: ./anagram {PROGRAM}
+authors:
+  - donomii
