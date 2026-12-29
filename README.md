@@ -29,10 +29,12 @@ See [UPSTREAM.md](UPSTREAM.md) for provenance.
 - **[Balanced brackets](tinyprograms/BalancedBrackets/)**: Go and Python stack-based
   checkers for parentheses, square brackets, and braces, with shared nesting and
   mismatch fixtures.
+- **[Insertion sort](tinyprograms/InsertionSort/)**: Go and Python implementations
+  with shared cases for duplicates, reverse order, empty input, and integer limits.
 
 The existing Brainfuck example also has a local
 [Python implementation](tinyprograms/Brainfuck/python/) with focused interpreter
-tests. The collection now has 31 implementations across 12 languages.
+tests. The collection now has 33 implementations across 12 languages.
 
 Run the local examples in both languages:
 
@@ -41,6 +43,7 @@ cd tinyprograms
 python3 scripts/test.py --project RunLengthEncoding
 python3 scripts/test.py --project BinarySearch
 python3 scripts/test.py --project BalancedBrackets
+python3 scripts/test.py --project InsertionSort
 ```
 
 ## Run the Go implementations

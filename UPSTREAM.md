@@ -39,6 +39,10 @@
 - `tinyprograms/BalancedBrackets/` contains original MIT-licensed Go and Python
   examples, shared fixtures, and documentation added on 2026-12-29. No external
   materials or new dependencies were imported.
+- `tinyprograms/InsertionSort/` contains original MIT-licensed Go and Python
+  examples, shared fixtures, and documentation added on 2026-12-29. Integer
+  parsing follows the local BinarySearch example. No external code or new
+  dependencies were imported.
 
 The upstream README explicitly describes the collection as similar to Rosetta
 Code, with tests for the implementations. Its shared fixtures and language-specific

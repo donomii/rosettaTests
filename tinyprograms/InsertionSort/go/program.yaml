@@ -1,0 +1,6 @@
+source: main.go
+prepare:
+  - go build -o insertion-sort main.go
+run: ./insertion-sort {PROGRAM}
+authors:
+  - donomii
