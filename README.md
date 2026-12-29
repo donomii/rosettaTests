@@ -95,6 +95,9 @@ These are educational implementations; see the upstream README for limitations.
 
 To check Go Brainfuck loops and byte input/output, run
 `go test main.go main_test.go` from `tinyprograms/Brainfuck/go/`.
+To check Rust Brainfuck byte arithmetic, run
+`python3 tinyprograms/Brainfuck/rust/test_main.py` from the repository root
+with `rustc` on PATH. Its cells wrap modulo 256 in default and optimized builds.
 
 ## Test the fixture runner
 

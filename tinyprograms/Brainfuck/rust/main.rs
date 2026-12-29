@@ -27,10 +27,10 @@ fn main() {
                 data_pointer -= 1;
             }
             '+' => {
-                data_stack[data_pointer] += 1;
+                data_stack[data_pointer] = data_stack[data_pointer].wrapping_add(1);
             }
             '-' => {
-                data_stack[data_pointer] -= 1;
+                data_stack[data_pointer] = data_stack[data_pointer].wrapping_sub(1);
             }
             '.' => {
                 print!("{}", data_stack[data_pointer] as char);
