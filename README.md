@@ -60,6 +60,9 @@ inside `tinyprograms/` and is not an active workflow for this repository.
 
 These are educational implementations; see the upstream README for limitations.
 
+To check Go Brainfuck loop behavior, run `go test main.go main_test.go` from
+`tinyprograms/Brainfuck/go/`.
+
 ## Test the fixture runner
 
 From the repository root, run `python3 tinyprograms/scripts/test_runner_test.py`.

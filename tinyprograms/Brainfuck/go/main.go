@@ -53,7 +53,8 @@ func main() {
 			}
 
 			if dataStack[dataPointer] == 0 {
-				instructionPointer = end
+				// The loop increment advances past the closing bracket.
+				instructionPointer = end - 1
 			} else {
 				instructionStack = append(instructionStack, instructionPointer)
 			}

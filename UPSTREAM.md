@@ -18,7 +18,9 @@
   `uuid`, avoiding an ambiguous import with `/usr/lib/go/src/uuid` in the local
   Go toolchain. `tinyprograms/scripts/test.py` now marks execution errors as test
   failures even when the fixture expects empty output (fixed on 2026-12-29).
-  The other 116 upstream files are unchanged.
+  `tinyprograms/Brainfuck/go/main.go` resumes at the instruction immediately
+  after a skipped loop, fixing an off-by-one jump on 2026-12-29.
+  The other 115 upstream files are unchanged.
 - Local additions: `tinyprograms/RunLengthEncoding/` and `tinyprograms/BinarySearch/`
   contain original Go and Python examples, shared test fixtures, and documentation
   added on 2026-12-28.
@@ -29,6 +31,9 @@
   unit tests, and documentation added on 2026-12-29. It reuses the existing
   upstream Hello World fixture through the shared runner; no new external
   materials or dependencies were imported.
+- `tinyprograms/Brainfuck/go/main_test.go` contains original MIT-licensed loop
+  regression tests added on 2026-12-29. The fix uses only the already imported
+  MIT-licensed source and original test programs.
 
 The upstream README explicitly describes the collection as similar to Rosetta
 Code, with tests for the implementations. Its shared fixtures and language-specific
