@@ -21,6 +21,7 @@ def subdirs(path):
 
 
 def run_test_file(project, test):
+    global failed
     with open(project + "/_tests/" + test + ".stdout") as e:
         expected = e.read().strip()
         
@@ -32,10 +33,10 @@ def run_test_file(project, test):
             out = subprocess.check_output(run_step.format(PROGRAM="../_tests/" + test), shell=True, cwd=language).decode().strip()
         except Exception as e:
             print(e)
-            out = ""
+            failed = True
+            continue
         if out != expected:
             print("[{}, {}]: Expected '{}', got '{}'.".format(project.split('/')[1], language.split('/')[-1], expected, out))
-            global failed
             failed = True
 
 

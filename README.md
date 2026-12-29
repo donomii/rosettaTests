@@ -57,3 +57,9 @@ toolchains. The imported workflow lists upstream's toolchain setup, but lives
 inside `tinyprograms/` and is not an active workflow for this repository.
 
 These are educational implementations; see the upstream README for limitations.
+
+## Test the fixture runner
+
+From the repository root, run `python3 tinyprograms/scripts/test_runner_test.py`.
+These regression tests check exit failures and output matching, including fixtures
+that expect empty output.

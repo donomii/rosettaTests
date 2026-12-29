@@ -16,11 +16,15 @@
 - Local modifications: `tinyprograms/UUIDv4/go/program.yaml` uses the qualified
   module name `github.com/donomii/rosettaTests/tinyprograms/uuid` instead of
   `uuid`, avoiding an ambiguous import with `/usr/lib/go/src/uuid` in the local
-  Go toolchain. The other 117 upstream files are unchanged.
+  Go toolchain. `tinyprograms/scripts/test.py` now marks execution errors as test
+  failures even when the fixture expects empty output (fixed on 2026-12-29).
+  The other 116 upstream files are unchanged.
 - Local additions: `tinyprograms/RunLengthEncoding/` and `tinyprograms/BinarySearch/`
   contain original Go and Python examples, shared test fixtures, and documentation
   added on 2026-12-28.
   These additions are MIT-licensed and are not attributed to upstream.
+- `tinyprograms/scripts/test_runner_test.py` contains original MIT-licensed
+  regression tests for the fixture runner, added on 2026-12-29.
 
 The upstream README explicitly describes the collection as similar to Rosetta
 Code, with tests for the implementations. Its shared fixtures and language-specific
