@@ -1,6 +1,6 @@
 use std::env;
 use std::fs;
-use std::io::{self, Read};
+use std::io::{self, Read, Write};
 
 fn main() {
     let args: Vec<String> = env::args().collect();
@@ -33,7 +33,9 @@ fn main() {
                 data_stack[data_pointer] = data_stack[data_pointer].wrapping_sub(1);
             }
             '.' => {
-                print!("{}", data_stack[data_pointer] as char);
+                io::stdout()
+                    .write_all(&data_stack[data_pointer..data_pointer + 1])
+                    .expect("Could not write to stdout");
             }
             ',' => {
                 io::stdin()

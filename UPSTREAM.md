@@ -32,6 +32,8 @@
   above 127 into UTF-8, fixed on the same date.
   `tinyprograms/Brainfuck/rust/main.rs` uses explicit wrapping byte addition and
   subtraction, avoiding overflow panics in default builds (fixed on 2026-12-29).
+  Its output instruction writes raw bytes instead of expanding bytes above 127
+  into UTF-8, fixed on the same date.
   The other 114 upstream files are unchanged.
 - Local additions: `tinyprograms/RunLengthEncoding/` and `tinyprograms/BinarySearch/`
   contain original Go and Python examples, shared test fixtures, and documentation
@@ -49,7 +51,8 @@
   MIT-licensed source and original test programs.
 - `tinyprograms/Brainfuck/rust/test_main.py` contains original MIT-licensed
   interpreter regression tests added on 2026-12-29 for increment/decrement
-  wrapping and loop termination after wrapping to zero. It uses only the
+  wrapping, loop termination after wrapping to zero, and raw output covering
+  all 256 byte values. It uses only the
   existing toolchain, Python standard library, and original test programs.
 - `tinyprograms/BalancedBrackets/` contains original MIT-licensed Go and Python
   examples, shared fixtures, and documentation added on 2026-12-29. No external

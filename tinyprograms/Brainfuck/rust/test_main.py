@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Black-box regression tests for Rust Brainfuck byte arithmetic."""
+"""Black-box regression tests for Rust Brainfuck byte arithmetic and output."""
 
 from pathlib import Path
 import subprocess
@@ -21,6 +21,16 @@ class InterpreterTests(unittest.TestCase):
             check=True, capture_output=True, timeout=30,
         )
 
+    def assert_output(self, program, expected, input_bytes=b""):
+        path = self.directory / "program.bf"
+        path.write_text(program, encoding="ascii")
+        result = subprocess.run(
+            [str(self.binary), str(path)], input=input_bytes,
+            capture_output=True, timeout=5,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, expected)
+
     def test_byte_arithmetic(self):
         cases = [
             ("ordinary_increment", "+" * 65 + ".", b"A"),
@@ -31,14 +41,18 @@ class InterpreterTests(unittest.TestCase):
         ]
         for name, program, expected in cases:
             with self.subTest(name=name):
-                path = self.directory / (name + ".bf")
-                path.write_text(program, encoding="ascii")
-                result = subprocess.run(
-                    [str(self.binary), str(path)],
-                    capture_output=True, timeout=5,
-                )
-                self.assertEqual(result.returncode, 0, result.stderr)
-                self.assertEqual(result.stdout, expected)
+                self.assert_output(program, expected)
+
+    def test_raw_byte_output(self):
+        all_bytes = bytes(range(256))
+        cases = [
+            ("wrapped_high_byte", "-.", b"", b"\xff"),
+            ("high_bit_boundary", "+" * 127 + ".+.", b"", b"\x7f\x80"),
+            ("all_byte_values", ",." * 256, all_bytes, all_bytes),
+        ]
+        for name, program, input_bytes, expected in cases:
+            with self.subTest(name=name):
+                self.assert_output(program, expected, input_bytes)
 
 
 if __name__ == "__main__":
