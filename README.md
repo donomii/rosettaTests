@@ -39,10 +39,13 @@ See [UPSTREAM.md](UPSTREAM.md) for provenance.
   empty-string and Unicode fixtures.
 - **[Palindrome](tinyprograms/Palindrome/)**: Go, Python, and Rust checkers that
   preserve every code point, with shared Unicode, whitespace, and empty cases.
+- **[Merge sorted lists](tinyprograms/MergeSortedLists/)**: Go, Python, and Rust
+  implementations preserving duplicates, with shared empty-list and integer-limit
+  fixtures.
 
 The existing Brainfuck example also has a local
 [Python implementation](tinyprograms/Brainfuck/python/) with focused interpreter
-tests. The collection now has 47 implementations across 12 languages.
+tests. The collection now has 50 implementations across 12 languages.
 
 Run the local examples in all three languages:
 
@@ -55,6 +58,7 @@ python3 scripts/test.py --project InsertionSort
 python3 scripts/test.py --project LongestCommonPrefix
 python3 scripts/test.py --project EditDistance
 python3 scripts/test.py --project Palindrome
+python3 scripts/test.py --project MergeSortedLists
 ```
 
 ## Run the Rust implementations

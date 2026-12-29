@@ -1,0 +1,6 @@
+source: main.go
+prepare:
+  - go build -o merge-sorted-lists main.go
+run: ./merge-sorted-lists {PROGRAM}
+authors:
+  - donomii
