@@ -20,26 +20,26 @@ See [UPSTREAM.md](UPSTREAM.md) for provenance.
 
 ## Local examples
 
-- **[Run-length encoding](tinyprograms/RunLengthEncoding/)**: Go and Python
+- **[Run-length encoding](tinyprograms/RunLengthEncoding/)**: Go, Python, and Rust
   implementations with shared fixtures covering empty input, repeated and
   alternating characters, long runs, whitespace, and Unicode.
-- **[Binary search](tinyprograms/BinarySearch/)**: Go and Python implementations
+- **[Binary search](tinyprograms/BinarySearch/)**: Go, Python, and Rust implementations
   that return the first matching index, with shared fixtures for duplicates,
   missing values, empty lists, boundaries, and signed 64-bit integers.
-- **[Balanced brackets](tinyprograms/BalancedBrackets/)**: Go and Python stack-based
+- **[Balanced brackets](tinyprograms/BalancedBrackets/)**: Go, Python, and Rust stack-based
   checkers for parentheses, square brackets, and braces, with shared nesting and
   mismatch fixtures.
-- **[Insertion sort](tinyprograms/InsertionSort/)**: Go and Python implementations
+- **[Insertion sort](tinyprograms/InsertionSort/)**: Go, Python, and Rust implementations
   with shared cases for duplicates, reverse order, empty input, and integer limits.
-- **[Longest common prefix](tinyprograms/LongestCommonPrefix/)**: Go and Python
+- **[Longest common prefix](tinyprograms/LongestCommonPrefix/)**: Go, Python, and Rust
   implementations comparing lines by Unicode code point, with shared empty-line,
   whitespace, and multibyte-character cases.
 
 The existing Brainfuck example also has a local
 [Python implementation](tinyprograms/Brainfuck/python/) with focused interpreter
-tests. The collection now has 35 implementations across 12 languages.
+tests. The collection now has 41 implementations across 12 languages.
 
-Run the local examples in both languages:
+Run the local examples in all three languages:
 
 ```sh
 cd tinyprograms
@@ -49,6 +49,21 @@ python3 scripts/test.py --project BalancedBrackets
 python3 scripts/test.py --project InsertionSort
 python3 scripts/test.py --project LongestCommonPrefix
 ```
+
+## Run the Rust implementations
+
+Every example now has a Rust implementation. Requires `rustc` on PATH, Python 3,
+and PyYAML. If Rust was installed with rustup, load its environment first with
+`. "$HOME/.cargo/env"` when needed.
+
+```sh
+cd tinyprograms
+python3 scripts/test.py --language rust
+```
+
+The local Rust examples use only the standard library. The new
+[SHA-256 port](tinyprograms/SHA256/rust/) retains attribution to the imported
+MIT-licensed Go implementation and shares its fixtures.
 
 ## Run the Go implementations
 

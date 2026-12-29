@@ -12,7 +12,7 @@ represents an empty list. For example:
 1 3 7 7 9
 ```
 
-Both implementations print `2`. They reject missing targets, invalid or
+All implementations print `2`. They reject missing targets, invalid or
 out-of-range integers, and unsorted lists with a nonzero exit status.
 
 The search uses a half-open interval and finds the first position whose value
@@ -20,13 +20,13 @@ is at least the target, then checks for equality. Search takes O(log n) time
 and O(1) extra space; reading and validating the input takes O(n) time and space.
 The algorithm is implemented directly, without library search functions.
 
-Run the Go and Python implementations against the shared fixtures from
+Run the Go, Python, and Rust implementations against the shared fixtures from
 `tinyprograms/`:
 
 ```sh
 python3 scripts/test.py --project BinarySearch
 ```
 
-Requires Go, Python 3, and PyYAML for the shared runner. The implementations use
+Requires Go, Rust (`rustc` on PATH), Python 3, and PyYAML for the shared runner. The implementations use
 only standard libraries. This is an MIT-licensed local addition to rosettaTests,
 not part of the original Tiny Programs snapshot.

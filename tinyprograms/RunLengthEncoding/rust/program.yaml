@@ -1,0 +1,6 @@
+source: main.rs
+prepare:
+  - rustc --edition=2021 -D warnings main.rs
+run: ./main {PROGRAM}
+authors:
+  - donomii

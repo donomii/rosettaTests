@@ -51,6 +51,19 @@
   examples, shared fixtures, and documentation added on 2026-12-29. No external
   code, reference materials, or new dependencies were imported.
 
+- Rust implementations were added on 2026-12-29 to RunLengthEncoding,
+  BinarySearch, BalancedBrackets, InsertionSort, and LongestCommonPrefix. These
+  are original MIT-licensed implementations of the local examples, using the
+  same shared fixtures and only Rust's standard library.
+- `tinyprograms/SHA256/rust/` is an MIT-licensed adaptation of Phil Eaton's
+  already imported [Go source](https://github.com/eatonphil/tinyprograms/blob/140012e86a76a20637cd6a0553d259abf31ac99f/SHA256/go/main.go),
+  copyright 2023, at revision `140012e86a76a20637cd6a0553d259abf31ac99f`.
+  The existing license notice and full original Git history are preserved.
+  Eleven original shared fixtures cover empty input, short text, padding
+  boundaries, multiple blocks, and all byte values. Expected digests were
+  checked with the existing Python standard-library `hashlib.sha256`.
+  No additional external project or dependency was imported.
+
 The upstream README explicitly describes the collection as similar to Rosetta
 Code, with tests for the implementations. Its shared fixtures and language-specific
 `program.yaml` build/run instructions make it suitable as a Rosetta test corpus.

@@ -15,12 +15,12 @@ input file into memory. Invalid UTF-8 and file or argument errors produce a
 nonzero exit status. An unbalanced but valid input prints `false` and exits
 successfully.
 
-From `tinyprograms/`, run both implementations against the same fixtures:
+From `tinyprograms/`, run all implementations against the same fixtures:
 
 ```sh
 python3 scripts/test.py --project BalancedBrackets
 ```
 
-Requires Go, Python 3, and PyYAML for the shared runner. The implementations use
+Requires Go, Rust (`rustc` on PATH), Python 3, and PyYAML for the shared runner. The implementations use
 only standard libraries. This is an original MIT-licensed local addition to
 rosettaTests; no external implementation or new dependency was imported.
