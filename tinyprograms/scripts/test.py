@@ -24,7 +24,7 @@ def subdirs(path):
 
 def run_test_file(project, test):
     global failed
-    with open(project + "/_tests/" + test + ".stdout") as e:
+    with open(project + "/_tests/" + test + ".stdout", newline="") as e:
         expected = e.read().strip()
         
     run_steps = program['run']

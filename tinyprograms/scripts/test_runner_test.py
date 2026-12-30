@@ -83,6 +83,10 @@ class FixtureRunnerTests(unittest.TestCase):
         result = self.run_fixture("print('hello')\n", "hello\n")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_expected_output_preserves_embedded_carriage_return(self):
+        result = self.run_fixture("print('hello\\rworld')\n", "hello\rworld\n")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_fixture_path_with_spaces_and_apostrophe(self):
         result = self.run_fixture(
             "from pathlib import Path\nimport sys\n"

@@ -28,6 +28,8 @@
   was imported.
   Fixture paths substituted into run commands are shell-quoted to support spaces
   and apostrophes (fixed on 2026-12-30).
+  Expected output files are read without newline translation so embedded carriage
+  returns are compared consistently with program output (fixed on 2026-12-30).
   `tinyprograms/Brainfuck/go/main.go` resumes at the instruction immediately
   after a skipped loop, fixing an off-by-one jump on 2026-12-29.
   Its output instruction also writes raw bytes instead of expanding values
