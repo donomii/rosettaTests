@@ -116,6 +116,8 @@
   Python, and Rust implementations, shared fixtures, and documentation added on
   2026-12-29. Integer parsing follows the local InsertionSort example. No external
   code, reference material, or new dependency was imported.
+  The original MIT-licensed `best_before_end` fixture was added on 2026-12-30 to
+  check a longest subsequence that ends before the final input value.
 
 - `tinyprograms/SHA256/python/` contains an original MIT-licensed standard-library
   implementation and documentation added on 2026-12-29. It reads files in 64 KiB
