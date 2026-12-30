@@ -132,6 +132,8 @@
   implementations, shared fixtures, and documentation added on 2026-12-30.
   Line-input conventions follow the local EditDistance example. No external
   code, reference material, or new dependency was imported.
+  The original MIT-licensed `same_byte_counts` fixture checks different Unicode
+  code-point multisets with identical UTF-8 byte counts (added on 2026-12-30).
 
 The upstream README explicitly describes the collection as similar to Rosetta
 Code, with tests for the implementations. Its shared fixtures and language-specific
