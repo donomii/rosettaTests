@@ -87,6 +87,8 @@
 - `tinyprograms/LongestCommonPrefix/` contains original MIT-licensed Go and Python
   examples, shared fixtures, and documentation added on 2026-12-29. No external
   code, reference materials, or new dependencies were imported.
+  The original MIT-licensed `embedded_carriage_return` fixture added on
+  2026-12-30 checks that carriage returns inside the common prefix are preserved.
 
 - Rust implementations were added on 2026-12-29 to RunLengthEncoding,
   BinarySearch, BalancedBrackets, InsertionSort, and LongestCommonPrefix. These
