@@ -51,6 +51,11 @@ class UUIDValidatorTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertIn("wanted", result.stderr)
 
+    def test_wrong_variant_fails(self):
+        result = self.run_generator("print('00000000-0000-4000-0000-000000000001')\n")
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("wanted", result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

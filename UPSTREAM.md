@@ -52,7 +52,8 @@
   regression tests for the fixture runner, added on 2026-12-29.
 - `tinyprograms/UUIDv4/test_runner_test.py` contains original MIT-licensed
   regression tests for constant, repeating, distinct, and wrong-version UUID
-  outputs, added on 2026-12-29. It uses only Python's standard library and
+  outputs, added on 2026-12-29, with a wrong-variant case added on 2026-12-30.
+  It uses only Python's standard library and
   original test generators; no external material or dependency was imported.
 - `tinyprograms/Brainfuck/python/` contains an original MIT-licensed interpreter,
   unit tests, and documentation added on 2026-12-29. It reuses the existing
