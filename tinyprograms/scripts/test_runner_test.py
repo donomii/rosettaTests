@@ -13,7 +13,8 @@ import yaml
 
 
 class FixtureRunnerTests(unittest.TestCase):
-    def run_fixture(self, source, expected, prepare=(), arguments=(), fixture_layout="normal"):
+    def run_fixture(self, source, expected, prepare=(), arguments=(),
+                    fixture_layout="normal", fixture_name="case.txt"):
         scripts = Path(__file__).resolve().parent
         with tempfile.TemporaryDirectory(prefix="runner-test-", dir=scripts) as directory:
             root = Path(directory)
@@ -32,9 +33,9 @@ class FixtureRunnerTests(unittest.TestCase):
                 encoding="utf-8",
             )
             if fixture_layout == "normal":
-                (fixtures / "case.txt").write_text("", encoding="utf-8")
+                (fixtures / fixture_name).write_text("", encoding="utf-8")
             if fixture_layout in ("normal", "orphaned"):
-                (fixtures / "case.txt.stdout").write_text(expected, encoding="utf-8")
+                (fixtures / (fixture_name + ".stdout")).write_text(expected, encoding="utf-8")
             return subprocess.run(
                 [sys.executable, str(scripts / "test.py"), *arguments],
                 cwd=root,
@@ -72,6 +73,15 @@ class FixtureRunnerTests(unittest.TestCase):
 
     def test_matching_output_passes(self):
         result = self.run_fixture("print('hello')\n", "hello\n")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_fixture_path_with_spaces_and_apostrophe(self):
+        result = self.run_fixture(
+            "from pathlib import Path\nimport sys\n"
+            "assert len(sys.argv) == 2\nassert Path(sys.argv[1]).is_file()\n"
+            "print('hello')\n",
+            "hello\n", fixture_name="case's sample.txt",
+        )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_mismatched_output_fails(self):

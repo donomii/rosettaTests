@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import os
+import shlex
 import subprocess
 import sys
 
@@ -31,7 +32,8 @@ def run_test_file(project, test):
 
     for run_step in run_steps:
         try:
-            out = subprocess.check_output(run_step.format(PROGRAM="../_tests/" + test), shell=True, cwd=language).decode().strip()
+            command = run_step.format(PROGRAM=shlex.quote("../_tests/" + test))
+            out = subprocess.check_output(command, shell=True, cwd=language).decode().strip()
         except Exception as e:
             print(e)
             failed = True
