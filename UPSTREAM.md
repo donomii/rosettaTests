@@ -119,6 +119,8 @@
   Rust implementations, shared fixtures, and documentation added on 2026-12-29.
   Integer parsing follows the local InsertionSort example. No external code,
   reference material, or new dependency was imported.
+  The original MIT-licensed `zero_padded_decimal` fixture added on 2026-12-30
+  checks nonzero, zero-padded decimal input and canonical output.
 
 - `tinyprograms/UUIDv4/python/` contains an original MIT-licensed generator and
   documentation added on 2026-12-29. It uses Python's existing standard-library
