@@ -5,6 +5,8 @@ import sys
 
 
 def distance(left, right):
+    if len(right) > len(left):
+        left, right = right, left
     previous = list(range(len(right) + 1))
     for i, a in enumerate(left, 1):
         current = [i]

@@ -108,6 +108,8 @@
 - `tinyprograms/EditDistance/` contains original MIT-licensed Go, Python, and Rust
   implementations, shared edge-case fixtures, and documentation added on
   2026-12-29. No external code, reference material, or new dependency was imported.
+  Python uses the shorter string for its working rows as of 2026-12-30, reducing
+  auxiliary space to O(min(m, n)); this refinement is original MIT-licensed work.
 
 - `tinyprograms/Palindrome/` contains original MIT-licensed Go, Python, and Rust
   implementations, shared fixtures, and documentation added on 2026-12-29.
