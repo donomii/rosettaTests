@@ -52,6 +52,8 @@
   added on 2026-12-30 checks that literal U+FFFD characters are accepted and counted.
 - `tinyprograms/scripts/test_runner_test.py` contains original MIT-licensed
   regression tests for the fixture runner, added on 2026-12-29.
+  Custom validator paths and their program command arguments are passed directly
+  instead of through a shell, preserving spaces and quotes (fixed on 2026-12-30).
 - `tinyprograms/UUIDv4/test_runner_test.py` contains original MIT-licensed
   regression tests for constant, repeating, distinct, and wrong-version UUID
   outputs, added on 2026-12-29, with a wrong-variant case added on 2026-12-30.

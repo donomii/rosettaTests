@@ -14,21 +14,21 @@ import yaml
 
 class FixtureRunnerTests(unittest.TestCase):
     def run_fixture(self, source, expected, prepare=(), arguments=(),
-                    fixture_layout="normal", fixture_name="case.txt"):
+                    fixture_layout="normal", fixture_name="case.txt", run_command=None):
         scripts = Path(__file__).resolve().parent
         with tempfile.TemporaryDirectory(prefix="runner-test-", dir=scripts) as directory:
             root = Path(directory)
-            project = root / "Example"
+            project = root / ("Example's project" if fixture_layout == "custom" else "Example")
             language = project / "python"
             fixtures = project / "_tests"
             language.mkdir(parents=True)
-            if fixture_layout != "missing":
+            if fixture_layout not in ("missing", "custom"):
                 fixtures.mkdir()
             (language / "main.py").write_text(source, encoding="utf-8")
             (language / "program.yaml").write_text(
                 yaml.safe_dump({
                     "prepare": list(prepare),
-                    "run": f"{shlex.quote(sys.executable)} main.py {{PROGRAM}}",
+                    "run": run_command or f"{shlex.quote(sys.executable)} main.py {{PROGRAM}}",
                 }),
                 encoding="utf-8",
             )
@@ -36,6 +36,14 @@ class FixtureRunnerTests(unittest.TestCase):
                 (fixtures / fixture_name).write_text("", encoding="utf-8")
             if fixture_layout in ("normal", "orphaned"):
                 (fixtures / (fixture_name + ".stdout")).write_text(expected, encoding="utf-8")
+            if fixture_layout == "custom":
+                validator = project / "test_runner.py"
+                validator.write_text(
+                    f"#!{sys.executable}\nimport subprocess\nimport sys\n"
+                    f"assert subprocess.check_output(sys.argv[1], shell=True).decode() == {expected!r}\n",
+                    encoding="utf-8",
+                )
+                validator.chmod(0o755)
             return subprocess.run(
                 [sys.executable, str(scripts / "test.py"), *arguments],
                 cwd=root,
@@ -88,6 +96,14 @@ class FixtureRunnerTests(unittest.TestCase):
         result = self.run_fixture("print('wrong')\n", "hello\n")
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertIn("Tests failed.", result.stdout)
+
+    def test_custom_validator_path_and_command_with_quotes(self):
+        result = self.run_fixture(
+            "import sys\nassert sys.argv[1:] == ['quoted argument']\nprint('hello')\n",
+            "hello\n", fixture_layout="custom",
+            run_command=f"{shlex.quote(sys.executable)} main.py 'quoted argument'",
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_unknown_project_fails(self):
         result = self.run_fixture("print('hello')\n", "hello\n",
