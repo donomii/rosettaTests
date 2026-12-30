@@ -48,6 +48,8 @@
   contain original Go and Python examples, shared test fixtures, and documentation
   added on 2026-12-28.
   These additions are MIT-licensed and are not attributed to upstream.
+  The original MIT-licensed run-length encoding `replacement_character` fixture
+  added on 2026-12-30 checks that literal U+FFFD characters are accepted and counted.
 - `tinyprograms/scripts/test_runner_test.py` contains original MIT-licensed
   regression tests for the fixture runner, added on 2026-12-29.
 - `tinyprograms/UUIDv4/test_runner_test.py` contains original MIT-licensed
