@@ -163,6 +163,8 @@
   code-point multisets with identical UTF-8 byte counts (added on 2026-12-30).
   Python rejects unequal code-point lengths before counting as of 2026-12-31;
   this original MIT-licensed refinement avoids an unnecessary count map.
+  Go rejects unequal UTF-8 byte lengths before counting as of 2026-12-31;
+  this original MIT-licensed refinement retains the full code-point comparison.
 
 The upstream README explicitly describes the collection as similar to Rosetta
 Code, with tests for the implementations. Its shared fixtures and language-specific

@@ -9,6 +9,9 @@ import (
 )
 
 func anagram(left, right string) bool {
+	if len(left) != len(right) {
+		return false
+	}
 	counts := make(map[rune]int)
 	for _, character := range left {
 		counts[character]++
