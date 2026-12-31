@@ -9,6 +9,9 @@ import (
 )
 
 func distance(left, right []rune) int {
+	if len(right) > len(left) {
+		left, right = right, left
+	}
 	previous := make([]int, len(right)+1)
 	current := make([]int, len(right)+1)
 	for j := range previous {

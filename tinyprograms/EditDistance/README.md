@@ -18,7 +18,7 @@ code point. The result is a decimal integer followed by a newline.
 The dynamic program stores the previous and current distance rows. For string
 lengths m and n, it uses O(mn) time and O(n) working space, in addition to loading
 and decoding the input. The examples favor simple code over large-input speed.
-Python uses the shorter string for the rows, reducing its working space to
+Go and Python use the shorter string for the rows, reducing their working space to
 O(min(m, n)).
 
 From `tinyprograms/`, run the shared fixtures in Go, Python, and Rust:
