@@ -54,6 +54,8 @@
   added on 2026-12-30 checks that literal U+FFFD characters are accepted and counted.
   The original MIT-licensed `unicode_maximum` fixture added on 2026-12-31 checks
   U+10FFFF input and six-digit hexadecimal output.
+  The original MIT-licensed binary-search `mixed_whitespace` fixture added on
+  2026-12-31 checks a target sharing a line with values and mixed separators.
 - `tinyprograms/scripts/test_runner_test.py` contains original MIT-licensed
   regression tests for the fixture runner, added on 2026-12-29.
   Custom validator paths and their program command arguments are passed directly
