@@ -3,10 +3,9 @@ use std::error::Error;
 use std::io::{self, Write};
 
 fn palindrome(text: &str) -> bool {
-    let characters: Vec<_> = text.chars().collect();
-    for left in 0..characters.len() / 2 {
-        let right = characters.len() - 1 - left;
-        if characters[left] != characters[right] {
+    let mut characters = text.chars();
+    while let (Some(left), Some(right)) = (characters.next(), characters.next_back()) {
+        if left != right {
             return false;
         }
     }

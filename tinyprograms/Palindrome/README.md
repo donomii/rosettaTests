@@ -12,8 +12,9 @@ The result is followed by a newline. Invalid UTF-8, missing files, and incorrect
 arguments produce a nonzero exit status.
 
 The implementations compare characters from opposite ends and stop at the
-first mismatch. They take O(n) time. All load the input into memory; Go and Rust
-also collect decoded code points, while Python indexes its decoded string.
+first mismatch. They take O(n) time. All load the input into memory. Go also
+collects decoded code points, while Python indexes its decoded string. Rust uses
+a double-ended code-point iterator with O(1) extra space beyond the input string.
 
 From `tinyprograms/`, run all three implementations against the shared fixtures:
 

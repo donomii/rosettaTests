@@ -118,6 +118,8 @@
   No external code, reference material, or new dependency was imported.
   The original MIT-licensed `leading_bom` fixture added on 2026-12-31 checks that
   a leading U+FEFF code point is preserved as content rather than discarded.
+  Rust uses a double-ended code-point iterator instead of collecting a vector as
+  of 2026-12-31; this original MIT-licensed refinement avoids an extra allocation.
 
 - `tinyprograms/MergeSortedLists/` contains original MIT-licensed Go, Python, and
   Rust implementations, shared fixtures, and documentation added on 2026-12-29.
