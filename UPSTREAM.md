@@ -85,6 +85,8 @@
   examples, shared fixtures, and documentation added on 2026-12-29. Integer
   parsing follows the local BinarySearch example. No external code or new
   dependencies were imported.
+  The original MIT-licensed `adjacent_large_integers` fixture added on 2026-12-31
+  checks exact comparisons of adjacent integers above 2^53.
 
 - `tinyprograms/LongestCommonPrefix/` contains original MIT-licensed Go and Python
   examples, shared fixtures, and documentation added on 2026-12-29. No external
