@@ -52,6 +52,8 @@
   These additions are MIT-licensed and are not attributed to upstream.
   The original MIT-licensed run-length encoding `replacement_character` fixture
   added on 2026-12-30 checks that literal U+FFFD characters are accepted and counted.
+  The original MIT-licensed `unicode_maximum` fixture added on 2026-12-31 checks
+  U+10FFFF input and six-digit hexadecimal output.
 - `tinyprograms/scripts/test_runner_test.py` contains original MIT-licensed
   regression tests for the fixture runner, added on 2026-12-29.
   Custom validator paths and their program command arguments are passed directly
