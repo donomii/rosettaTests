@@ -118,6 +118,8 @@
   auxiliary space to O(min(m, n)); this refinement is original MIT-licensed work.
   The same original MIT-licensed refinement was applied to Go on 2026-12-31.
   Rust also uses the shorter string by code-point count as of 2026-12-31.
+  The original MIT-licensed `shifted_equal_length` fixture added on 2027-01-01
+  checks that a deletion and insertion can beat substitutions for equal lengths.
 
 - `tinyprograms/Palindrome/` contains original MIT-licensed Go, Python, and Rust
   implementations, shared fixtures, and documentation added on 2026-12-29.
