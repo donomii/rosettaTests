@@ -5,6 +5,8 @@ import sys
 
 
 def anagram(left, right):
+    if len(left) != len(right):
+        return False
     counts = {}
     for character in left:
         counts[character] = counts.get(character, 0) + 1

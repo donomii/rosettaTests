@@ -16,6 +16,7 @@ consumes those counts while reading the second. It rejects characters with no
 remaining count and finally checks that the map is empty. Expected running time
 is O(m+n), with O(k) additional space for k distinct code points; the commands
 also store the input in memory. No library sort or multiset comparison is used.
+Python rejects unequal code-point lengths before building the count map.
 
 Invalid UTF-8, extra or missing lines, missing files, and incorrect arguments
 produce a nonzero exit status.
