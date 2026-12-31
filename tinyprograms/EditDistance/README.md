@@ -16,10 +16,10 @@ normalization. An emoji counts as one code point; a combining mark is a separate
 code point. The result is a decimal integer followed by a newline.
 
 The dynamic program stores the previous and current distance rows. For string
-lengths m and n, it uses O(mn) time and O(n) working space, in addition to loading
+lengths m and n, it uses O(mn) time and O(min(m, n)) working space, in addition to loading
 and decoding the input. The examples favor simple code over large-input speed.
-Go and Python use the shorter string for the rows, reducing their working space to
-O(min(m, n)).
+All three implementations use the shorter string for the rows, measured in
+Unicode code points.
 
 From `tinyprograms/`, run the shared fixtures in Go, Python, and Rust:
 

@@ -3,6 +3,11 @@ use std::error::Error;
 use std::io::{self, Write};
 
 fn distance(left: &str, right: &str) -> usize {
+    let (left, right) = if left.chars().count() < right.chars().count() {
+        (right, left)
+    } else {
+        (left, right)
+    };
     let right: Vec<_> = right.chars().collect();
     let mut previous: Vec<_> = (0..=right.len()).collect();
     let mut current = vec![0; right.len() + 1];
