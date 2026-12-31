@@ -167,6 +167,7 @@
   this original MIT-licensed refinement avoids an unnecessary count map.
   Go rejects unequal UTF-8 byte lengths before counting as of 2026-12-31;
   this original MIT-licensed refinement retains the full code-point comparison.
+  The same original MIT-licensed refinement was applied to Rust on 2027-01-01.
 
 The upstream README explicitly describes the collection as similar to Rosetta
 Code, with tests for the implementations. Its shared fixtures and language-specific

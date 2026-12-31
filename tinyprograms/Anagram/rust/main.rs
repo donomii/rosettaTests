@@ -4,6 +4,9 @@ use std::error::Error;
 use std::io::{self, Write};
 
 fn anagram(left: &str, right: &str) -> bool {
+    if left.len() != right.len() {
+        return false;
+    }
     let mut counts = HashMap::new();
     for character in left.chars() {
         *counts.entry(character).or_insert(0usize) += 1;
