@@ -87,6 +87,8 @@
   materials or new dependencies were imported.
   The original MIT-licensed `fullwidth_lookalikes` fixture added on 2026-12-30
   checks that non-ASCII bracket lookalikes are ignored without normalization.
+  The original MIT-licensed `embedded_nul` fixture added on 2027-01-01 checks
+  that a NUL byte inside a bracket pair does not terminate the input.
 - `tinyprograms/InsertionSort/` contains original MIT-licensed Go and Python
   examples, shared fixtures, and documentation added on 2026-12-29. Integer
   parsing follows the local BinarySearch example. No external code or new
