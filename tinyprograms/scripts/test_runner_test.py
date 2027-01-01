@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Regression tests for the shared fixture runner."""
 
+import os
 from pathlib import Path
 import shlex
 import subprocess
@@ -14,7 +15,8 @@ import yaml
 
 class FixtureRunnerTests(unittest.TestCase):
     def run_fixture(self, source, expected, prepare=(), arguments=(),
-                    fixture_layout="normal", fixture_name="case.txt", run_command=None):
+                    fixture_layout="normal", fixture_name="case.txt", run_command=None,
+                    environment=None):
         scripts = Path(__file__).resolve().parent
         with tempfile.TemporaryDirectory(prefix="runner-test-", dir=scripts) as directory:
             root = Path(directory)
@@ -49,6 +51,7 @@ class FixtureRunnerTests(unittest.TestCase):
                 cwd=root,
                 capture_output=True,
                 text=True,
+                env=os.environ | (environment or {}),
                 timeout=10,
             )
 
@@ -85,6 +88,13 @@ class FixtureRunnerTests(unittest.TestCase):
 
     def test_expected_output_preserves_embedded_carriage_return(self):
         result = self.run_fixture("print('hello\\rworld')\n", "hello\rworld\n")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_unicode_expected_output_with_ascii_locale(self):
+        result = self.run_fixture("print('\\u732b')\n", "猫\n", environment={
+            "LC_ALL": "C", "PYTHONUTF8": "0", "PYTHONCOERCECLOCALE": "0",
+            "PYTHONIOENCODING": "utf-8",
+        })
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_fixture_path_with_spaces_and_apostrophe(self):
