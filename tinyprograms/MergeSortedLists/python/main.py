@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
+from itertools import islice
 from pathlib import Path
 import re
 import sys
@@ -29,8 +30,8 @@ def merge(left, right):
         else:
             result.append(right[j])
             j += 1
-    result.extend(left[i:])
-    result.extend(right[j:])
+    result.extend(islice(left, i, None))
+    result.extend(islice(right, j, None))
     return result
 
 

@@ -19,6 +19,7 @@ next value and choosing the left list on ties. It appends any unconsumed tail
 after one list ends. No library sort or merge is used. Merging takes O(m+n)
 time and O(m+n) space for the result; input and formatted output are also held
 in memory.
+Python iterates over the remaining tail without making a temporary list slice.
 
 From `tinyprograms/`, run all three implementations against the shared fixtures:
 

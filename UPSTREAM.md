@@ -143,6 +143,8 @@
   reference material, or new dependency was imported.
   The original MIT-licensed `zero_padded_decimal` fixture added on 2026-12-30
   checks nonzero, zero-padded decimal input and canonical output.
+  Python uses standard-library `itertools.islice` to avoid temporary tail copies
+  as of 2027-01-02; this refinement is original MIT-licensed work.
 
 - `tinyprograms/UUIDv4/python/` contains an original MIT-licensed generator and
   documentation added on 2026-12-29. It uses Python's existing standard-library
