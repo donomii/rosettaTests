@@ -128,6 +128,8 @@
   a leading U+FEFF code point is preserved as content rather than discarded.
   Rust uses a double-ended code-point iterator instead of collecting a vector as
   of 2026-12-31; this original MIT-licensed refinement avoids an extra allocation.
+  Go decodes code points from both ends without a rune slice as of 2027-01-01;
+  this original MIT-licensed refinement also avoids an extra allocation.
 
 - `tinyprograms/MergeSortedLists/` contains original MIT-licensed Go, Python, and
   Rust implementations, shared fixtures, and documentation added on 2026-12-29.

@@ -8,11 +8,14 @@ import (
 )
 
 func palindrome(text string) bool {
-	characters := []rune(text)
-	for left, right := 0, len(characters)-1; left < right; left, right = left+1, right-1 {
-		if characters[left] != characters[right] {
+	for left, right := 0, len(text); left < right; {
+		first, firstSize := utf8.DecodeRuneInString(text[left:right])
+		last, lastSize := utf8.DecodeLastRuneInString(text[left:right])
+		if first != last {
 			return false
 		}
+		left += firstSize
+		right -= lastSize
 	}
 	return true
 }
