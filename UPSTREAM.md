@@ -101,6 +101,8 @@
   code, reference materials, or new dependencies were imported.
   The original MIT-licensed `embedded_carriage_return` fixture added on
   2026-12-30 checks that carriage returns inside the common prefix are preserved.
+  The original MIT-licensed `case_sensitive` fixture added on 2027-01-02 checks
+  that an uppercase/lowercase mismatch ends the common prefix.
 
 - Rust implementations were added on 2026-12-29 to RunLengthEncoding,
   BinarySearch, BalancedBrackets, InsertionSort, and LongestCommonPrefix. These
