@@ -42,6 +42,11 @@ class UUIDValidatorTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertIn("Duplicate UUID", result.stderr)
 
+    def test_duplicate_on_final_sample_fails(self):
+        result = self.run_generator(self.counter_source(199))
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("Duplicate UUID", result.stderr)
+
     def test_200_distinct_valid_uuids_pass(self):
         result = self.run_generator(self.counter_source(200))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

@@ -65,6 +65,7 @@
 - `tinyprograms/UUIDv4/test_runner_test.py` contains original MIT-licensed
   regression tests for constant, repeating, distinct, and wrong-version UUID
   outputs, added on 2026-12-29, with a wrong-variant case added on 2026-12-30.
+  A duplicate on the final, 200th sample is covered as of 2027-01-02.
   It uses only Python's standard library and
   original test generators; no external material or dependency was imported.
 - `tinyprograms/Brainfuck/python/` contains an original MIT-licensed interpreter,
