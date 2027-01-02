@@ -71,7 +71,7 @@ for project in subdirs(REPO_ROOT):
             continue
 
         matched_implementations += 1
-        with open(language + "/program.yaml") as f:
+        with open(language + "/program.yaml", encoding="utf-8") as f:
             program = yaml.load(f, Loader=yaml.Loader)
 
             preparation_failed = False

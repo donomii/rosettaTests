@@ -32,6 +32,8 @@
   returns are compared consistently with program output (fixed on 2026-12-30).
   Expected output is explicitly decoded as UTF-8, including under an ASCII locale
   (fixed on 2027-01-01 with an original MIT-licensed regression test).
+  Program manifests are also explicitly decoded as UTF-8, covering Unicode
+  comments and metadata under an ASCII locale (fixed on 2027-01-02).
   `tinyprograms/Brainfuck/go/main.go` resumes at the instruction immediately
   after a skipped loop, fixing an off-by-one jump on 2026-12-29.
   Its output instruction also writes raw bytes instead of expanding values

@@ -16,7 +16,7 @@ import yaml
 class FixtureRunnerTests(unittest.TestCase):
     def run_fixture(self, source, expected, prepare=(), arguments=(),
                     fixture_layout="normal", fixture_name="case.txt", run_command=None,
-                    environment=None):
+                    environment=None, manifest_comment=""):
         scripts = Path(__file__).resolve().parent
         with tempfile.TemporaryDirectory(prefix="runner-test-", dir=scripts) as directory:
             root = Path(directory)
@@ -31,7 +31,7 @@ class FixtureRunnerTests(unittest.TestCase):
                 yaml.safe_dump({
                     "prepare": list(prepare),
                     "run": run_command or f"{shlex.quote(sys.executable)} main.py {{PROGRAM}}",
-                }),
+                }) + manifest_comment,
                 encoding="utf-8",
             )
             if fixture_layout == "normal":
@@ -92,6 +92,14 @@ class FixtureRunnerTests(unittest.TestCase):
 
     def test_unicode_expected_output_with_ascii_locale(self):
         result = self.run_fixture("print('\\u732b')\n", "猫\n", environment={
+            "LC_ALL": "C", "PYTHONUTF8": "0", "PYTHONCOERCECLOCALE": "0",
+            "PYTHONIOENCODING": "utf-8",
+        })
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_unicode_manifest_with_ascii_locale(self):
+        result = self.run_fixture("print('hello')\n", "hello\n",
+                                  manifest_comment="# Unicode comment: 猫\n", environment={
             "LC_ALL": "C", "PYTHONUTF8": "0", "PYTHONCOERCECLOCALE": "0",
             "PYTHONIOENCODING": "utf-8",
         })
