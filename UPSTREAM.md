@@ -58,6 +58,8 @@
   added on 2026-12-30 checks that literal U+FFFD characters are accepted and counted.
   The original MIT-licensed `unicode_maximum` fixture added on 2026-12-31 checks
   U+10FFFF input and six-digit hexadecimal output.
+  The original MIT-licensed `leading_nul` fixture added on 2027-01-02 checks
+  that an initial U+0000 run is counted before a different character.
   The original MIT-licensed binary-search `mixed_whitespace` fixture added on
   2026-12-31 checks a target sharing a line with values and mixed separators.
 - `tinyprograms/scripts/test_runner_test.py` contains original MIT-licensed
